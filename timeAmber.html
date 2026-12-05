@@ -155,10 +155,11 @@
         </div>
       </a>
 
-      <!-- 桌機版五大區塊導覽（無序號） -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-sage-muted">
+      <!-- 桌機版六大區塊導覽 -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-sage-muted">
         <a href="#block-hero" class="hover:text-sage-forest transition-colors py-1" data-i18n="navIntro">產品介紹</a>
         <a href="#block-features" class="hover:text-sage-forest transition-colors py-1" data-i18n="navFeatures">特色</a>
+        <a href="#block-scenarios" class="hover:text-sage-forest transition-colors py-1" data-i18n="navScenarios">使用情境</a>
         <a href="#block-security" class="hover:text-sage-forest transition-colors py-1" data-i18n="navSecurity">安全保障</a>
         <a href="#block-pricing" class="hover:text-sage-forest transition-colors py-1" data-i18n="navPricing">費用</a>
         <a href="#block-contact" class="hover:text-sage-forest transition-colors py-1" data-i18n="navContact">連絡方式</a>
@@ -192,10 +193,11 @@
       </div>
     </div>
 
-    <!-- 手機版展開下拉選單（無序號） -->
+    <!-- 手機版展開下拉選單 -->
     <div id="mobileMenuPanel" class="hidden lg:hidden bg-sage-mist/98 backdrop-blur-md border-t border-sage-celadon px-4 pt-3 pb-5 space-y-2 shadow-soft-green">
       <a href="#block-hero" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navIntro">產品介紹</a>
       <a href="#block-features" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navFeatures">特色</a>
+      <a href="#block-scenarios" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navScenarios">使用情境</a>
       <a href="#block-security" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navSecurity">安全保障</a>
       <a href="#block-pricing" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navPricing">費用</a>
       <a href="#block-contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navContact">連絡方式</a>
@@ -207,7 +209,7 @@
     </div>
   </header>
 
-  <!-- 右側圓點進度指示器 (桌機版，無序號) -->
+  <!-- 右側圓點進度指示器 (桌機版) -->
   <aside aria-label="Section Progress" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3.5 bg-white/70 backdrop-blur-sm px-2.5 py-4 rounded-full border border-sage-celadon shadow-sm">
     <a href="#block-hero" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-hero">
       <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
@@ -224,6 +226,10 @@
     <a href="#block-features" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-features">
       <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
       <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot2">核心特色</span>
+    </a>
+    <a href="#block-scenarios" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-scenarios">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dotScenarios">使用情境</span>
     </a>
     <a href="#block-security" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-security">
       <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
@@ -506,7 +512,7 @@
   ====================================================================== -->
   <section id="block-features" class="story-block bg-sage-leaf border-t border-sage-celadon py-20 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto w-full reveal">
-      <!-- 核心特色標題與標語（無序號） -->
+      <!-- 核心特色標題與標語 -->
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="featTag">
           服務特色與應用場景
@@ -648,13 +654,150 @@
   </section>
 
   <!-- =====================================================================
+       新增滿版方塊：使用情境（日常手機／電腦 · 常用雲端碟 · 年度備份 · 永久保存）
+  ====================================================================== -->
+  <section id="block-scenarios" class="story-block bg-sage-mist border-t border-sage-celadon py-20 px-4 sm:px-6 bg-grain">
+    <div class="max-w-6xl mx-auto w-full reveal">
+      <!-- 區塊標題 -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-leaf border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="scnTag">
+          使用情境與儲存黃金分工
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug mb-4" data-i18n="scnTitle">
+          不必二選一！讓日常裝置、雲端碟與時光琥珀各司其職
+        </h2>
+        <p class="text-sage-muted text-base sm:text-lg leading-relaxed" data-i18n="scnSubtitle">
+          把即時工作交給手邊的手機、電腦與一般雲端碟，把「年度備份」與「永久珍藏」交給時光琥珀——既保有日常取用的便利，又省下高達 75% 的長期儲存開銷。
+        </p>
+      </div>
+
+      <!-- 四層使用情境流程卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <!-- 情境 1：平時手機／電腦上使用 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green flex flex-col justify-between relative hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-2xl bg-sage-leaf text-sage-forest flex items-center justify-center text-xl">📱</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-mist border border-sage-border text-[11px] font-semibold text-sage-muted" data-i18n="scn1Badge">日常即時層</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-sage-forest mb-2" data-i18n="scn1Title">平時手機／電腦使用</h3>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mb-4" data-i18n="scn1Desc">
+              隨手拍攝的最新照片、正在剪輯的影片與日常工作草稿，直接留在隨身手機與電腦裡，享受零延遲、無需等待的即時操作體驗。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sage-mist space-y-1.5 text-xs text-sage-forest/90">
+            <div class="font-semibold text-sage-muted" data-i18n="scn1FitLabel">適合放置：</div>
+            <p data-i18n="scn1FitItems">• 近幾個月的生活隨拍<br/>• 正在編輯的文件與工作檔</p>
+          </div>
+        </div>
+
+        <!-- 情境 2：常用的在一般雲端碟 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green flex flex-col justify-between relative hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-2xl bg-sage-leaf text-sage-forest flex items-center justify-center text-xl">☁️</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-mist border border-sage-border text-[11px] font-semibold text-sage-muted" data-i18n="scn2Badge">常用協作層</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-sage-forest mb-2" data-i18n="scn2Title">常用的放一般雲端碟</h3>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mb-4" data-i18n="scn2Desc">
+              近期頻繁調閱、需要手機電腦跨裝置同步或分享給親友同事的「熱資料」，放在 Google Drive、iCloud 或 Dropbox；空間只需維持輕量基本方案，不必為了陳年舊檔被迫年年升級。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sage-mist space-y-1.5 text-xs text-sage-forest/90">
+            <div class="font-semibold text-sage-muted" data-i18n="scn2FitLabel">適合放置：</div>
+            <p data-i18n="scn2FitItems">• 進行中的專案與共享簡報<br/>• 近期常查閱的參考資料</p>
+          </div>
+        </div>
+
+        <!-- 情境 3：年度備份放到時光琥珀 -->
+        <div class="bg-gradient-to-b from-amberGlow-light/70 to-white rounded-3xl p-6 sm:p-7 border-2 border-amberGlow-warm/80 shadow-soft-green flex flex-col justify-between relative hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-2xl bg-amberGlow-deep text-white flex items-center justify-center text-xl shadow-sm">📦</span>
+              <span class="px-2.5 py-1 rounded-full bg-amberGlow-deep text-white text-[11px] font-semibold" data-i18n="scn3Badge">年度沉澱層</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-sage-forest mb-2" data-i18n="scn3Title">年度備份放到時光琥珀</h3>
+            <p class="text-xs sm:text-sm text-sage-forest/90 leading-relaxed mb-4" data-i18n="scn3Desc">
+              每年歲末或專案結案時，將過去一整年累積的照片影片與年度帳務打包加密送入時光琥珀。封存後即可安心清理手機與一般雲端碟空間，既省訂閱費又防日常誤刪。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-amberGlow-warm/30 space-y-1.5 text-xs text-sage-forest">
+            <div class="font-semibold text-amberGlow-dark" data-i18n="scn3FitLabel">適合放置：</div>
+            <p data-i18n="scn3FitItems">• 每年家庭相簿與出遊錄影<br/>• 年度報稅憑證與結案專案</p>
+          </div>
+        </div>
+
+        <!-- 情境 4：要保存永久的放到時光琥珀 -->
+        <div class="bg-gradient-to-br from-sage-forest to-[#26483B] text-white rounded-3xl p-6 sm:p-7 border border-sage-forest shadow-soft-green flex flex-col justify-between relative hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-2xl bg-amberGlow-warm text-sage-forest flex items-center justify-center text-xl font-bold shadow-sm">✨</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-amberGlow-warm text-[11px] font-semibold" data-i18n="scn4Badge">永久傳承層</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white mb-2" data-i18n="scn4Title">要保存永久的放到時光琥珀</h3>
+            <p class="text-xs sm:text-sm text-sage-celadon leading-relaxed mb-4" data-i18n="scn4Desc">
+              一生只有一次、不容許任何閃失的無價記憶與核心憑證，直接封存進時光琥珀。透過本地零知識加密與 AWS S3 99.999999999% 保障，穩妥守護二十年甚至跨世代傳承。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/15 space-y-1.5 text-xs text-white">
+            <div class="font-semibold text-amberGlow-warm" data-i18n="scn4FitLabel">適合放置：</div>
+            <p class="text-sage-celadon" data-i18n="scn4FitItems">• 婚禮影像、孩子成長全紀錄<br/>• 權狀保單、創業合約與專利</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部雙欄實戰建議：年度整理節奏 ＋ 黃金搭配省錢祕訣 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 左卡：年度 15 分鐘數位整理儀式 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sage-celadon shadow-soft-green">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-leaf text-sage-forest text-xs font-semibold mb-3" data-i18n="scnRhythmTag">
+            🗓️ 推薦生活節奏
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="scnRhythmTitle">
+            每年年底 15 分鐘，替手機與雲端碟「輕盈瘦身」
+          </h3>
+          <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mb-4" data-i18n="scnRhythmDesc">
+            不需要每天煩惱備份！只要在每年跨年前夕，把手機與電腦裡這一年最重要的照片影片匯出成一個資料夾，用時光琥珀工具在本地加密上傳。完成後即可放心釋放手機與雲端碟空間，迎接全新的一年。
+          </p>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-sage-forest">
+            <span class="px-3 py-1.5 rounded-xl bg-sage-mist border border-sage-celadon" data-i18n="scnStepA">1. 歲末匯出年度珍藏</span>
+            <span class="text-amberGlow-deep font-bold">→</span>
+            <span class="px-3 py-1.5 rounded-xl bg-amberGlow-light border border-amberGlow-warm/50 text-amberGlow-dark" data-i18n="scnStepB">2. 加密封存至時光琥珀</span>
+            <span class="text-amberGlow-deep font-bold">→</span>
+            <span class="px-3 py-1.5 rounded-xl bg-sage-mist border border-sage-celadon" data-i18n="scnStepC">3. 釋放手機與雲端空間</span>
+          </div>
+        </div>
+
+        <!-- 右卡：為什麼「一般雲端碟 + 時光琥珀」最划算？ -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sage-celadon shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberGlow-light text-amberGlow-dark text-xs font-semibold mb-3" data-i18n="scnComboTag">
+              💡 聰明配置心法
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="scnComboTitle">
+              一般雲端碟保持「小容量」，永久檔案交給「時光琥珀」
+            </h3>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mb-4" data-i18n="scnComboDesc">
+              許多人因為捨不得刪掉十年前的照片，被迫每個月花 $9.99 甚至 $19.99 訂閱 2TB～5TB 的一般雲端空間。其實把陳年與永久檔案移入時光琥珀（100GB 每年僅 $8.00 起），一般雲端碟就能退回免費或最便宜的入門方案，長期下來省下驚人開銷。
+            </p>
+          </div>
+          <div class="pt-3 border-t border-sage-celadon/70 flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-sage-muted" data-i18n="scnComboHint">想看看 20 年能省下多少錢？</span>
+            <a href="#block-pricing" class="font-semibold text-amberGlow-dark hover:underline" data-i18n="scnComboLink">立即試算封存費用 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
        第三大區：安全與穩定保障（AWS S3 99.999999999% 保障 + 20 年互動式比較小工具）
   ====================================================================== -->
-  <section id="block-security" class="story-block bg-sage-mist border-t border-sage-celadon py-20 px-4 sm:px-6 bg-grain">
+  <section id="block-security" class="story-block bg-sage-leaf border-t border-sage-celadon py-20 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto w-full reveal">
-      <!-- 區塊標題（無序號） -->
+      <!-- 區塊標題 -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-leaf border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="secTag">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="secTag">
           世界級雲端基礎設施 · 穩定與安全保障
         </span>
         <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug mb-4" data-i18n="secTitle">
@@ -862,11 +1005,11 @@
   <!-- =====================================================================
        第四大區：費用（滿版透明計價與互動式 20 年時光試算器）
   ====================================================================== -->
-  <section id="block-pricing" class="story-block bg-sage-leaf border-t border-sage-celadon py-20 px-4 sm:px-6">
+  <section id="block-pricing" class="story-block bg-sage-mist border-t border-sage-celadon py-20 px-4 sm:px-6 bg-grain">
     <div class="max-w-6xl mx-auto w-full reveal">
-      <!-- 標題與計價基準（無序號） -->
+      <!-- 標題與計價基準 -->
       <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="priceTag">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-leaf border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="priceTag">
           透明無隱藏的費用規劃
         </span>
         <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest mb-3" data-i18n="priceTitle">
@@ -1090,11 +1233,11 @@
   <!-- =====================================================================
        第五大區：連絡方式（滿版溫馨結尾與線上預約／諮詢表單）
   ====================================================================== -->
-  <section id="block-contact" class="story-block bg-sage-mist border-t border-sage-celadon py-20 px-4 sm:px-6 bg-grain">
+  <section id="block-contact" class="story-block bg-sage-leaf border-t border-sage-celadon py-20 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto w-full reveal">
-      <!-- 區塊標題（無序號） -->
+      <!-- 區塊標題 -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-leaf border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="contactTag">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="contactTag">
           連絡方式與預約封存
         </span>
         <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug mb-3" data-i18n="contactTitle">
@@ -1280,6 +1423,7 @@
           brandTitle: '時光琥珀',
           navIntro: '產品介紹',
           navFeatures: '特色',
+          navScenarios: '使用情境',
           navSecurity: '安全保障',
           navPricing: '費用',
           navContact: '連絡方式',
@@ -1288,6 +1432,7 @@
           dot1B: '情懷故事',
           dot1C: '六大運作機制',
           dot2: '核心特色',
+          dotScenarios: '使用情境',
           dot3: 'AWS S3 與 20 年對比',
           dot4: '費用與試算',
           dot5: '連絡方式',
@@ -1372,6 +1517,42 @@
           bizFooterHint: '可預約專人上門協助打包（USD $100 / 次）',
           bizFooterLink: '預約企業諮詢 →',
 
+          // New Section: Usage Scenarios
+          scnTag: '使用情境與儲存黃金分工',
+          scnTitle: '不必二選一！讓日常裝置、雲端碟與時光琥珀各司其職',
+          scnSubtitle: '把即時工作交給手邊的手機、電腦與一般雲端碟，把「年度備份」與「永久珍藏」交給時光琥珀——既保有日常取用的便利，又省下高達 75% 的長期儲存開銷。',
+          scn1Badge: '日常即時層',
+          scn1Title: '平時手機／電腦使用',
+          scn1Desc: '隨手拍攝的最新照片、正在剪輯的影片與日常工作草稿，直接留在隨身手機與電腦裡，享受零延遲、無需等待的即時操作體驗。',
+          scn1FitLabel: '適合放置：',
+          scn1FitItems: '• 近幾個月的生活隨拍\n• 正在編輯的文件與工作檔',
+          scn2Badge: '常用協作層',
+          scn2Title: '常用的放一般雲端碟',
+          scn2Desc: '近期頻繁調閱、需要手機電腦跨裝置同步或分享給親友同事的「熱資料」，放在 Google Drive、iCloud 或 Dropbox；空間只需維持輕量基本方案，不必為了陳年舊檔被迫年年升級。',
+          scn2FitLabel: '適合放置：',
+          scn2FitItems: '• 進行中的專案與共享簡報\n• 近期常查閱的參考資料',
+          scn3Badge: '年度沉澱層',
+          scn3Title: '年度備份放到時光琥珀',
+          scn3Desc: '每年歲末或專案結案時，將過去一整年累積的照片影片與年度帳務打包加密送入時光琥珀。封存後即可安心清理手機與一般雲端碟空間，既省訂閱費又防日常誤刪。',
+          scn3FitLabel: '適合放置：',
+          scn3FitItems: '• 每年家庭相簿與出遊錄影\n• 年度報稅憑證與結案專案',
+          scn4Badge: '永久傳承層',
+          scn4Title: '要保存永久的放到時光琥珀',
+          scn4Desc: '一生只有一次、不容許任何閃失的無價記憶與核心憑證，直接封存進時光琥珀。透過本地零知識加密與 AWS S3 99.999999999% 保障，穩妥守護二十年甚至跨世代傳承。',
+          scn4FitLabel: '適合放置：',
+          scn4FitItems: '• 婚禮影像、孩子成長全紀錄\n• 權狀保單、創業合約與專利',
+          scnRhythmTag: '🗓️ 推薦生活節奏',
+          scnRhythmTitle: '每年年底 15 分鐘，替手機與雲端碟「輕盈瘦身」',
+          scnRhythmDesc: '不需要每天煩惱備份！只要在每年跨年前夕，把手機與電腦裡這一年最重要的照片影片匯出成一個資料夾，用時光琥珀工具在本地加密上傳。完成後即可放心釋放手機與雲端碟空間，迎接全新的一年。',
+          scnStepA: '1. 歲末匯出年度珍藏',
+          scnStepB: '2. 加密封存至時光琥珀',
+          scnStepC: '3. 釋放手機與雲端空間',
+          scnComboTag: '💡 聰明配置心法',
+          scnComboTitle: '一般雲端碟保持「小容量」，永久檔案交給「時光琥珀」',
+          scnComboDesc: '許多人因為捨不得刪掉十年前的照片，被迫每個月花 $9.99 甚至 $19.99 訂閱 2TB～5TB 的一般雲端空間。其實把陳年與永久檔案移入時光琥珀（100GB 每年僅 $8.00 起），一般雲端碟就能退回免費或最便宜的入門方案，長期下來省下驚人開銷。',
+          scnComboHint: '想看看 20 年能省下多少錢？',
+          scnComboLink: '立即試算封存費用 →',
+
           // Section 3: AWS S3 Security & Stability
           secTag: '世界級雲端基礎設施 · 穩定與安全保障',
           secTitle: '資料存放於 Amazon Web Services (AWS) S3，享有 99.999999999% 頂尖安全保障',
@@ -1424,7 +1605,7 @@
               costNotes: {
                 1: '20 年間需購置與汰換 3 顆 1TB 外接硬碟以防磁頭老化（約 $90 × 3 顆）',
                 5: '20 年間需購置 3 顆大容量雙備份硬碟並定期對拷（約 $120 × 3 顆）',
-                10: '20 年間需購置 3 組 2TB 雙硬碟鏡像備援並手動遷移（約 $150 × 3 組）'
+                10: '20 年間需購置 3 組 2TB 鏡像雙硬碟並手動遷移（約 $150 × 3 組）'
               },
               prosCons: [
                 { ok: false, text: '平均 5～7 年即達機械壽命極限，未定期通電易發生磁碟老化與電路氧化' },
@@ -1587,6 +1768,7 @@
           brandTitle: 'Time Amber',
           navIntro: 'Intro',
           navFeatures: 'Features',
+          navScenarios: 'Use Cases',
           navSecurity: 'Security',
           navPricing: 'Pricing',
           navContact: 'Contact',
@@ -1595,6 +1777,7 @@
           dot1B: 'Our Story',
           dot1C: '6-Step Workflow',
           dot2: 'Core Features',
+          dotScenarios: 'Use Cases',
           dot3: 'AWS S3 & 20-Yr Benchmark',
           dot4: 'Pricing & Calculator',
           dot5: 'Contact Us',
@@ -1649,7 +1832,7 @@
           wf6Desc: 'Updating an archive is straightforward: delete the previous version, upload the new encrypted package, and start a fresh 365-day preservation cycle.',
 
           // Section 2: Features
-          featTag: 'Features & Use Cases',
+          featTag: 'Features & Target Audiences',
           featTitle: 'Long-term, rock-solid, ultra-low-cost preservation so your moments remain visible 20 years later.',
           featSubtitle: 'Never lose precious files during phone or computer upgrades again. Tailored for both families and small businesses.',
           pillar1Title: '20+ Year Durability',
@@ -1678,6 +1861,42 @@
           bizItem3Desc: 'Signed enterprise contracts, patent and trademark filings, shareholder registries, and board resolutions.',
           bizFooterHint: 'On-site concierge packing available (USD $100 / visit)',
           bizFooterLink: 'Book Business Consultation →',
+
+          // New Section: Usage Scenarios
+          scnTag: 'Usage Scenarios & Smart Storage Tiers',
+          scnTitle: 'No Need to Choose Either-Or: Let Devices, Cloud Drives & Time Amber Work Together',
+          scnSubtitle: 'Keep active work on your phone, computer, and standard cloud drive—and send Annual Backups and Permanent Keepsakes to Time Amber for effortless daily convenience plus up to 75% savings.',
+          scn1Badge: 'Daily Active Tier',
+          scn1Title: 'Daily Use on Phone & Computer',
+          scn1Desc: 'Keep freshly captured photos, videos in progress, and daily working drafts right on your personal devices for zero-latency access anytime.',
+          scn1FitLabel: 'Best for:',
+          scn1FitItems: '• Recent everyday snapshots\n• Active documents & work drafts',
+          scn2Badge: 'Active Sync Tier',
+          scn2Title: 'Frequently Used Files in Cloud Drive',
+          scn2Desc: 'Keep hot data that needs cross-device syncing or team sharing on Google Drive, iCloud, or Dropbox—staying on a lightweight plan without paying high monthly upgrades for decade-old archives.',
+          scn2FitLabel: 'Best for:',
+          scn2FitItems: '• Ongoing projects & shared decks\n• Frequently referenced files',
+          scn3Badge: 'Annual Archive Tier',
+          scn3Title: 'Annual Backups into Time Amber',
+          scn3Desc: 'At year-end or project wrap-up, package and encrypt the past year’s photos, videos, and accounting records into Time Amber—freeing up phone and cloud space while preventing accidental deletion.',
+          scn3FitLabel: 'Best for:',
+          scn3FitItems: '• Yearly family albums & trip videos\n• Annual tax records & closed projects',
+          scn4Badge: 'Forever Vault Tier',
+          scn4Title: 'Permanent Keepsakes into Time Amber',
+          scn4Desc: 'Seal once-in-a-lifetime memories and critical credentials directly into Time Amber—protected by local zero-knowledge encryption and AWS S3’s 99.999999999% durability for 20+ years and future generations.',
+          scn4FitLabel: 'Best for:',
+          scn4FitItems: '• Wedding films & childhood milestones\n• Property deeds, policies & patents',
+          scnRhythmTag: '🗓️ Recommended Annual Habit',
+          scnRhythmTitle: 'A 15-Minute Year-End Ritual to Keep Phones & Cloud Drives Light',
+          scnRhythmDesc: 'No need to stress over daily backups. Once a year before New Year’s Eve, export your year’s best photos, videos, and completed records into one folder, encrypt and upload via Time Amber, then clear space on your phone and cloud drive.',
+          scnStepA: '1. Export Annual Favorites',
+          scnStepB: '2. Seal in Time Amber',
+          scnStepC: '3. Free Device & Cloud Space',
+          scnComboTag: '💡 Smart Pairing Strategy',
+          scnComboTitle: 'Keep Standard Cloud Small; Move Forever Files to Time Amber',
+          scnComboDesc: 'Many people pay $9.99–$19.99/month for 2TB–5TB cloud plans just to hold old photos. Moving historical and permanent archives to Time Amber ($8.00/yr per 100GB) lets you downgrade your daily cloud drive to a basic tier and save substantially over 20 years.',
+          scnComboHint: 'Want to see how much you save over 20 years?',
+          scnComboLink: 'Calculate Your Archival Cost →',
 
           // Section 3: AWS S3 Security & Stability
           secTag: 'World-Class Cloud Infrastructure · Stability & Security',
@@ -2056,11 +2275,15 @@
         document.documentElement.lang = lang;
         document.title = dict.pageTitle;
 
-        // 更新所有帶有 data-i18n 的靜態文案
+        // 更新所有帶有 data-i18n 的靜態文案（支援多行換行）
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
           if (dict[key] !== undefined) {
-            el.textContent = dict[key];
+            if (typeof dict[key] === 'string' && dict[key].includes('\n')) {
+              el.innerHTML = dict[key].split('\n').map(line => escapeHtml(line)).join('<br/>');
+            } else {
+              el.textContent = dict[key];
+            }
           }
         });
 
@@ -2135,6 +2358,7 @@
         'block-story',
         'block-workflow',
         'block-features',
+        'block-scenarios',
         'block-security',
         'block-pricing',
         'block-contact'

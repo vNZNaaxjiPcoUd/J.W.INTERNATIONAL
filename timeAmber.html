@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時光琥珀 Time Amber｜把容易消逝的數位記憶，封存成二十年後依然溫熱的琥珀</title>
+  <meta name="description" content="時光琥珀（Time Amber）專為跨世代長期保存打造的零知識加密冷儲存服務。10GB/365天僅需USD$1.00起，讓珍貴相片、家庭影片與企業重要文件在二十年後依然清晰可見。" />
+
+  <!-- Google Fonts: Noto Serif TC, Noto Sans TC, Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              mist: '#F2F7F4',     // 晨霧淡綠主背景
+              leaf: '#E4EFE9',     // 嫩葉淺綠交替背景
+              celadon: '#D2E3DA',  // 溫潤青瓷綠
+              border: '#BED5C9',   // 柔和邊框綠
+              muted: '#4A7C66',    // 鼠尾草強調綠
+              forest: '#213E33',   // 深森林綠主文字
+            },
+            amberGlow: {
+              light: '#FFF8EE',
+              warm: '#F5A623',
+              deep: '#D9822B',
+              dark: '#B26318',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Playfair Display"', 'serif'],
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft-green': '0 20px 50px -12px rgba(33, 62, 51, 0.08)',
+            'amber-glow': '0 12px 32px -6px rgba(217, 130, 43, 0.34)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F2F7F4;
+      color: #213E33;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 滿版方塊區塊基礎樣式 */
+    .story-block {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* 琥珀光暈呼吸動畫 */
+    @keyframes amberPulse {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 24px rgba(245, 166, 35, 0.45));
+      }
+      50% {
+        transform: scale(1.03) rotate(2deg);
+        filter: drop-shadow(0 0 38px rgba(217, 130, 43, 0.65));
+      }
+    }
+
+    .amber-float {
+      animation: amberPulse 6s ease-in-out infinite;
+    }
+
+    /* 捲動淡入進場動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 自訂 Range Slider 樣式 */
+    input[type="range"].amber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #D2E3DA;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F5A623, #D9822B);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(217, 130, 43, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].amber-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].amber-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F5A623, #D9822B);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(217, 130, 43, 0.45);
+      cursor: pointer;
+    }
+
+    /* 細微紙張紋理疊加 */
+    .bg-grain {
+      background-image: radial-gradient(rgba(33, 62, 51, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberGlow-warm/30 selection:text-sage-forest">
+
+  <!-- 頂部柔和固定導覽列 -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-sage-mist/90 backdrop-blur-md border-b border-sage-celadon/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- 品牌識別 -->
+      <a href="#block-hero" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-amberGlow-warm to-amberGlow-deep flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.5 6.5 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-2.5-7.5-6-12zm0 15.5a3.5 3.5 0 0 1-3.5-3.5c0-1.6 1.1-3.6 3.5-6.9 2.4 3.3 3.5 5.3 3.5 6.9a3.5 3.5 0 0 1-3.5 3.5z"/>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-serif font-bold text-base sm:text-lg tracking-wider text-sage-forest leading-none" data-i18n="brandTitle">時光琥珀</span>
+          <span class="text-[10px] tracking-[0.2em] text-sage-muted uppercase mt-0.5 font-medium">TIME AMBER</span>
+        </div>
+      </a>
+
+      <!-- 桌機版四大部分導覽 -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-sage-muted">
+        <a href="#block-hero" class="hover:text-sage-forest transition-colors py-1" data-i18n="navIntro">1. 產品介紹</a>
+        <a href="#block-features" class="hover:text-sage-forest transition-colors py-1" data-i18n="navFeatures">2. 特色</a>
+        <a href="#block-pricing" class="hover:text-sage-forest transition-colors py-1" data-i18n="navPricing">3. 費用</a>
+        <a href="#block-contact" class="hover:text-sage-forest transition-colors py-1" data-i18n="navContact">4. 連絡方式</a>
+      </nav>
+
+      <!-- 右側工具列：中英切換膠囊 + CTA + 手機漢堡按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 雙語切換膠囊開關 -->
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-1 rounded-full bg-sage-leaf border border-sage-border shadow-inner">
+          <button type="button" id="langZhBtn" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all bg-sage-forest text-white shadow-sm">
+            繁中
+          </button>
+          <button type="button" id="langEnBtn" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-sage-muted hover:text-sage-forest">
+            EN
+          </button>
+        </div>
+
+        <a href="#block-contact" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amberGlow-deep text-white shadow-sm hover:bg-amberGlow-dark transition" data-i18n="navCta">
+          立即封存
+        </a>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2 rounded-xl bg-sage-leaf/80 border border-sage-border text-sage-forest hover:bg-sage-celadon transition">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開下拉選單 -->
+    <div id="mobileMenuPanel" class="hidden lg:hidden bg-sage-mist/98 backdrop-blur-md border-t border-sage-celadon px-4 pt-3 pb-5 space-y-2 shadow-soft-green">
+      <a href="#block-hero" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navIntro">1. 產品介紹</a>
+      <a href="#block-features" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navFeatures">2. 特色</a>
+      <a href="#block-pricing" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navPricing">3. 費用</a>
+      <a href="#block-contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-sage-forest hover:bg-sage-leaf transition" data-i18n="navContact">4. 連絡方式</a>
+      <div class="pt-2">
+        <a href="#block-pricing" class="mobile-nav-link w-full inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-amberGlow-deep text-white shadow-sm" data-i18n="heroBtnCalc">
+          試算 20 年費用
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 右側圓點進度指示器 (桌機版) -->
+  <aside aria-label="Section Progress" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3.5 bg-white/70 backdrop-blur-sm px-2.5 py-4 rounded-full border border-sage-celadon shadow-sm">
+    <a href="#block-hero" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-hero">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot1A">1A. 時光序曲</span>
+    </a>
+    <a href="#block-story" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-story">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot1B">1B. 情懷故事</span>
+    </a>
+    <a href="#block-workflow" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-workflow">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot1C">1C. 六大運作機制</span>
+    </a>
+    <a href="#block-features" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-features">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot2">2. 核心特色</span>
+    </a>
+    <a href="#block-pricing" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-pricing">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot3">3. 費用與試算</span>
+    </a>
+    <a href="#block-contact" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-contact">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot4">4. 連絡方式</span>
+    </a>
+  </aside>
+
+  <!-- =====================================================================
+       第一大區：1. 產品介紹（三個滿版故事與機制方塊 1A / 1B / 1C）
+  ====================================================================== -->
+
+  <!-- 方塊 1A：首屏主視覺 Hero Block -->
+  <section id="block-hero" class="story-block bg-gradient-to-b from-sage-mist via-sage-leaf/70 to-sage-mist bg-grain pt-24 pb-16 px-4 sm:px-6 overflow-hidden">
+    <!-- 背景柔和光暈裝飾 -->
+    <div class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-amberGlow-warm/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-10 right-10 w-72 h-72 rounded-full bg-sage-celadon/60 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+      <!-- 左側情感文案 -->
+      <div class="lg:col-span-7 text-center lg:text-left reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-sage-celadon text-sage-muted text-xs sm:text-sm font-medium mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-amberGlow-deep animate-ping"></span>
+          <span data-i18n="heroBadge">1. 產品介紹 · 跨世代長期數位保存</span>
+        </div>
+
+        <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.85rem] text-sage-forest leading-[1.3] tracking-tight mb-6" data-i18n="heroTitle">
+          把容易消逝的數位記憶，封存成二十年後依然溫熱的琥珀
+        </h1>
+
+        <p class="text-sage-muted text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0" data-i18n="heroSubtitle">
+          專為跨世代長期保存打造的零知識加密冷儲存服務。不懼換機遺失、無須高昂月費，以每單位 10GB / 365 天僅 USD$0.80 起的極致親民代價，讓珍貴記憶與企業歷史安穩穿越歲月。
+        </p>
+
+        <!-- 雙行動呼籲按鈕 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#block-story" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-amberGlow-deep hover:bg-amberGlow-dark text-white font-semibold text-base shadow-amber-glow transition-all hover:-translate-y-0.5">
+            <span data-i18n="heroBtnStart">開始封存時光</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#block-pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/95 hover:bg-white text-sage-forest border border-sage-border font-semibold text-base shadow-sm transition-all hover:-translate-y-0.5">
+            <span data-i18n="heroBtnCalc">試算 20 年費用</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amberGlow-light text-amberGlow-dark font-bold">USD $1.00</span>
+          </a>
+        </div>
+
+        <!-- 信任指標微標籤 -->
+        <div class="mt-9 pt-6 border-t border-sage-celadon/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-sage-muted">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amberGlow-deep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span data-i18n="trust1">本地先加密再上傳</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amberGlow-deep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span data-i18n="trust2">每月自動完整性巡檢</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amberGlow-deep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span data-i18n="trust3">專為 20 年以上保存設計</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 右側：極簡精緻的琥珀凝結光暈 SVG 插畫 -->
+      <div class="lg:col-span-5 flex items-center justify-center reveal">
+        <div class="relative w-72 h-72 sm:w-88 sm:h-88 flex items-center justify-center">
+          <svg class="w-full h-full amber-float" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="amberCore" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFE6A3" />
+                <stop offset="45%" stop-color="#F5A623" />
+                <stop offset="85%" stop-color="#D9822B" />
+                <stop offset="100%" stop-color="#9E5211" />
+              </radialGradient>
+              <linearGradient id="leafGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#D2E3DA" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+
+            <!-- 歲月年輪軌跡 -->
+            <circle cx="180" cy="180" r="164" stroke="#BED5C9" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="180" cy="180" r="136" stroke="#D2E3DA" stroke-width="1.5" />
+            <circle cx="180" cy="180" r="108" fill="url(#leafGlass)" stroke="#E4EFE9" stroke-width="1" />
+
+            <!-- 琥珀有機水滴主體 -->
+            <path d="M180 68 C228 118, 256 156, 256 202 C256 246, 222 280, 180 280 C138 280, 104 246, 104 202 C104 156, 132 118, 180 68 Z" fill="url(#amberCore)" />
+
+            <!-- 琥珀內部高光反射 -->
+            <path d="M152 126 C134 152, 126 176, 128 202" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+            <circle cx="145" cy="112" r="3.5" fill="#FFF8EE" opacity="0.85" />
+
+            <!-- 封存於琥珀中心的數位記憶葉脈 -->
+            <g transform="translate(180, 198)">
+              <path d="M0 -34 C16 -18, 22 0, 0 28 C-22 0, -16 -18, 0 -34 Z" fill="#FFFDF7" fill-opacity="0.9" />
+              <line x1="0" y1="-26" x2="0" y2="22" stroke="#D9822B" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="0" y1="-10" x2="9" y2="-18" stroke="#D9822B" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="0" y1="2" x2="-10" y2="-7" stroke="#D9822B" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="0" y1="12" x2="8" y2="4" stroke="#D9822B" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <!-- 漂浮微光粒子 -->
+            <circle cx="88" cy="112" r="4" fill="#F5A623" opacity="0.7" />
+            <circle cx="278" cy="136" r="3" fill="#4A7C66" opacity="0.5" />
+            <circle cx="264" cy="258" r="5" fill="#F5A623" opacity="0.55" />
+            <circle cx="96" cy="248" r="3.5" fill="#4A7C66" opacity="0.45" />
+          </svg>
+
+          <!-- 懸浮標籤 -->
+          <div class="absolute -bottom-2 bg-white/95 backdrop-blur-sm border border-sage-celadon px-4 py-2 rounded-2xl shadow-soft-green text-center">
+            <p class="font-serif text-xs sm:text-sm font-semibold text-sage-forest" data-i18n="heroCapsuleQuote">「歲月流轉，記憶依舊清澈」</p>
+            <p class="text-[11px] text-sage-muted tracking-wider">TIME AMBER · 20-YEAR ARCHIVE</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 向下捲動提示 -->
+    <a href="#block-story" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-sage-muted/85 hover:text-sage-forest transition text-xs">
+      <span data-i18n="scrollHint">向下滑動</span>
+      <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- 方塊 1B：情懷式故事敘事 Block -->
+  <section id="block-story" class="story-block bg-sage-leaf border-t border-sage-celadon/70 py-20 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto w-full reveal">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-mist border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="storyTag">
+          為什麼需要時光琥珀？
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug" data-i18n="storyTitle">
+          我們換過無數支手機，卻差點弄丟了整段人生。
+        </h2>
+      </div>
+
+      <!-- 故事卡片容器 -->
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-12 border border-sage-celadon shadow-soft-green space-y-6 text-base sm:text-lg leading-[1.9] text-sage-forest/90">
+        <p data-i18n="storyP1">
+          回想一下：我們平均每三年換一次手機、每五年淘汰一台電腦。每次換機時，總在深夜忙著挑選「哪些照片要搬過去、哪些先留在舊硬碟裡」。
+        </p>
+        <p data-i18n="storyP2">
+          幾年過去，躺在抽屜深處的外接硬碟悄悄受潮、讀取頭老化；遺忘的雲端帳號密碼、以及每年不斷調漲的雲端月租費，讓人一旦忘記續約或空間爆滿，珍貴檔案便面臨被清空的風險。那些孩子剛學會走路的搖晃影片、父母泛黃的老照片、創業第一天簽下的合約，往往就在一次次「資料搬家」的疏忽中悄然消逝。
+        </p>
+
+        <!-- 核心理念引言框 -->
+        <div class="my-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-sage-mist to-amberGlow-light border-l-4 border-amberGlow-deep">
+          <p class="font-serif text-lg sm:text-xl font-semibold text-sage-forest leading-relaxed mb-2" data-i18n="storyQuoteTitle">
+            「就像遠古松脂溫柔包覆一朵花，歷經歲月凝結成永恆不朽的琥珀。」
+          </p>
+          <p class="text-sm sm:text-base text-sage-muted leading-relaxed" data-i18n="storyQuoteBody">
+            我們不追求花俏的即時串流，也不向您收取昂貴的頻寬月租。時光琥珀用最純粹、極簡且極低成本的冷儲存技術，為您的加密檔案打造一座靜謐的時光寶庫——平日安靜沉睡、每月自動體檢，直到二十年後的某個午後，當您再次開啟，畫面依然如當初般清晰動人。
+          </p>
+        </div>
+
+        <!-- 三個生活痛點對比小卡 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-sage-mist/85 border border-sage-celadon">
+            <div class="text-xs font-semibold text-amberGlow-dark mb-1" data-i18n="pain1Title">❌ 傳統外接硬碟</div>
+            <p class="text-sm text-sage-muted" data-i18n="pain1Desc">受潮、磁頭損壞、接頭淘汰，十年後常常再也讀不到。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sage-mist/85 border border-sage-celadon">
+            <div class="text-xs font-semibold text-amberGlow-dark mb-1" data-i18n="pain2Title">❌ 一般雲端訂閱</div>
+            <p class="text-sm text-sage-muted" data-i18n="pain2Desc">年年繳交高昂月費，隱私暴露於平台掃描，忘記密碼或停繳即遺失。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amberGlow-light border border-amberGlow-warm/60">
+            <div class="text-xs font-semibold text-sage-forest mb-1" data-i18n="pain3Title">✨ 時光琥珀封存</div>
+            <p class="text-sm text-sage-forest" data-i18n="pain3Desc">本地先加密，每年每 10GB 僅 $0.80，專為跨越 20 年而生。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 方塊 1C：六大核心運作機制 Block -->
+  <section id="block-workflow" class="story-block bg-sage-mist border-t border-sage-celadon/70 py-20 px-4 sm:px-6 bg-grain">
+    <div class="max-w-6xl mx-auto w-full reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-leaf border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="wfTag">
+          透明安心的完整生命週期
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest mb-3" data-i18n="wfTitle">
+          從封存到二十年後開啟，六大核心運作機制
+        </h2>
+        <p class="text-sm sm:text-base text-sage-muted" data-i18n="wfSubtitle">
+          所有資料在離開您的電腦前即完成加密，您始終掌握百分之百的資料主權。
+        </p>
+      </div>
+
+      <!-- 六大步驟網格卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-sage-leaf text-sage-forest font-serif font-bold flex items-center justify-center text-lg">01</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amberGlow-light text-amberGlow-dark" data-i18n="wf1Badge">零知識隱私</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="wf1Title">本地打包加密</h3>
+          <p class="text-sm text-sage-muted leading-relaxed" data-i18n="wf1Desc">
+            資料離開您的設備前，先於本地端完成高強度加密打包。金鑰由您親自保管，連我們也無法讀取內容，隱私百分之百掌握在您手中。
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-sage-leaf text-sage-forest font-serif font-bold flex items-center justify-center text-lg">02</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-sage-mist text-sage-muted" data-i18n="wf2Badge">穩定傳輸</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="wf2Title">專用工具上傳</h3>
+          <p class="text-sm text-sage-muted leading-relaxed" data-i18n="wf2Desc">
+            透過簡潔穩定的專用上傳工具，支援斷點續傳與自動校驗，將加密後的琥珀檔案安心送入多重冗餘的時光保存庫。
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-sage-leaf text-sage-forest font-serif font-bold flex items-center justify-center text-lg">03</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-sage-mist text-sage-muted" data-i18n="wf3Badge">主動守護</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="wf3Title">網頁查看與月度檢查報告</h3>
+          <p class="text-sm text-sage-muted leading-relaxed" data-i18n="wf3Desc">
+            平時隨時可登入網頁查看封存狀態與剩餘天數；系統每月自動執行位元級完整性校驗，並定期寄發「月度健康檢查報告」。
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-amberGlow-light text-amberGlow-dark font-serif font-bold flex items-center justify-center text-lg">04</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amberGlow-light text-amberGlow-dark" data-i18n="wf4Badge">48小時解凍</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="wf4Title">申請取回與 48 小時解凍</h3>
+          <p class="text-sm text-sage-muted leading-relaxed" data-i18n="wf4Desc">
+            需要取下回味或調閱時，於網頁送出申請；48 小時內即可在網頁取得專屬載點，於本地下載、輸入金鑰解密並完整還原。
+          </p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-sage-leaf text-sage-forest font-serif font-bold flex items-center justify-center text-lg">05</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-sage-mist text-sage-muted" data-i18n="wf5Badge">絕對主權</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="wf5Title">隨時可刪除</h3>
+          <p class="text-sm text-sage-muted leading-relaxed" data-i18n="wf5Desc">
+            您擁有資料的絕對控制權，不綁長約、無違約金。當檔案不再需要保存時，隨時可於網頁一鍵申請徹底銷毀刪除。
+          </p>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green hover:-translate-y-1 transition-transform">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-2xl bg-sage-leaf text-sage-forest font-serif font-bold flex items-center justify-center text-lg">06</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-sage-mist text-sage-muted" data-i18n="wf6Badge">清晰迭代</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-sage-forest mb-2" data-i18n="wf6Title">版本更新機制</h3>
+          <p class="text-sm text-sage-muted leading-relaxed" data-i18n="wf6Desc">
+            若需更新存檔內容，規則簡單透明——直接刪除舊版檔案、上傳新版檔案，並自新版上傳日起重新起算 365 天保存週期。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       第二大區：2. 特色（滿版方塊呈現核心價值與雙族群應用）
+  ====================================================================== -->
+  <section id="block-features" class="story-block bg-sage-leaf border-t border-sage-celadon py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto w-full reveal">
+      <!-- 核心特色標題與標語 -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="featTag">
+          2. 服務特色與應用場景
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug mb-4" data-i18n="featTitle">
+          長期穩定低成本保存資料，讓時光在 20 年後還看得到。
+        </h2>
+        <p class="text-sage-muted text-base sm:text-lg" data-i18n="featSubtitle">
+          不再於換手機、換電腦的過程中消失。我們為「個人家庭」與「小型企業」量身打造最安心的長期保存方案。
+        </p>
+      </div>
+
+      <!-- 三大技術支柱橫幅 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-sage-border flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-amberGlow-light text-amberGlow-dark flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-sage-forest mb-1" data-i18n="pillar1Title">跨越 20 年的穩定度</h3>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed" data-i18n="pillar1Desc">專為冷資料保存設計的冗餘架構與每月主動巡檢，對抗數位遺忘與硬體老化。</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-sage-border flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-sage-leaf text-sage-forest flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-sage-forest mb-1" data-i18n="pillar2Title">零知識本地加密</h3>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed" data-i18n="pillar2Desc">先於個人端加密、再上傳雲端，杜絕任何第三方或駭客窺探的可能。</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-5 border border-sage-border flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-amberGlow-light text-amberGlow-dark flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-sage-forest mb-1" data-i18n="pillar3Title">無負擔的極低成本</h3>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed" data-i18n="pillar3Desc">捨棄昂貴的即時串流頻寬費，將每一分預算專注於「長久安穩地保存」。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙族群並排卡片：對個人 vs 對小公司 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <!-- 卡片 A：對個人 -->
+        <div class="bg-white rounded-3xl p-7 sm:p-9 border border-sage-celadon shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberGlow-light text-amberGlow-dark text-xs sm:text-sm font-semibold" data-i18n="indBadge">
+                🏡 對個人 · 守護一生一次的記憶
+              </span>
+              <span class="text-xs text-sage-muted font-medium">For Individuals</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-sage-forest mb-3" data-i18n="indTitle">
+              每年為家人封存一顆琥珀，二十年後一起拆封
+            </h3>
+            <p class="text-sm text-sage-muted leading-relaxed mb-6" data-i18n="indDesc">
+              把散落在不同手機、舊電腦裡的珍貴片段，每年底整理成一份「年度時光包」。二十年後孩子長大成人時，這些畫面依然完整無缺。
+            </p>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-amberGlow-deep text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</div>
+                <div>
+                  <h4 class="font-semibold text-sage-forest text-base" data-i18n="indItem1Title">年度相片、影片</h4>
+                  <p class="text-sm text-sage-muted mt-0.5" data-i18n="indItem1Desc">孩子的成長紀錄、全家出遊、婚禮與節日影像，高畫質原檔安心封存，不因通訊軟體壓縮而模糊。</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-amberGlow-deep text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</div>
+                <div>
+                  <h4 class="font-semibold text-sage-forest text-base" data-i18n="indItem2Title">重要文件</h4>
+                  <p class="text-sm text-sage-muted mt-0.5" data-i18n="indItem2Desc">房產權狀掃描、長期保險保單、學經歷證書、家族族譜與重要契約備份，安全私密且永不遺失。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-sage-celadon/70 flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-sage-muted" data-i18n="indFooterHint">建議容量：1 ～ 5 單位 (10GB ~ 50GB)</span>
+            <a href="#block-pricing" class="font-semibold text-amberGlow-dark hover:underline" data-i18n="indFooterLink">試算個人方案 →</a>
+          </div>
+        </div>
+
+        <!-- 卡片 B：對小公司 -->
+        <div class="bg-white rounded-3xl p-7 sm:p-9 border border-sage-celadon shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-leaf text-sage-forest text-xs sm:text-sm font-semibold" data-i18n="bizBadge">
+                🏢 對小公司 · 輕量合規的企業時光庫
+              </span>
+              <span class="text-xs text-sage-muted font-medium">For Small Businesses</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-sage-forest mb-3" data-i18n="bizTitle">
+              不需自建昂貴機房，也能妥善保存二十年企業資產
+            </h3>
+            <p class="text-sm text-sage-muted leading-relaxed mb-6" data-i18n="bizDesc">
+              針對新創團隊、工作室與中小企業，提供極低維護成本的冷儲存歸檔庫，完美解決法規年限保存與人員異動造成的檔案斷層。
+            </p>
+
+            <div class="space-y-3.5">
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-sage-forest text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</div>
+                <div>
+                  <h4 class="font-semibold text-sage-forest text-base" data-i18n="bizItem1Title">審計保存資料</h4>
+                  <p class="text-sm text-sage-muted mt-0.5" data-i18n="bizItem1Desc">符合法規年限要求的歷年帳務憑證、報稅紀錄、財務報表與稽核備查檔案，每月附有完整性報告。</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-sage-forest text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</div>
+                <div>
+                  <h4 class="font-semibold text-sage-forest text-base" data-i18n="bizItem2Title">經營歷史文件</h4>
+                  <p class="text-sm text-sage-muted mt-0.5" data-i18n="bizItem2Desc">公司創立初期的品牌故事、初代產品設計手稿、重要里程碑照片與媒體報導紀錄。</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-sage-forest text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</div>
+                <div>
+                  <h4 class="font-semibold text-sage-forest text-base" data-i18n="bizItem3Title">重要文件</h4>
+                  <p class="text-sm text-sage-muted mt-0.5" data-i18n="bizItem3Desc">大型客戶合約正本數位檔、專利與商標技術文件、股東名冊與董事會核心決議紀錄。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-sage-celadon/70 flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-sage-muted" data-i18n="bizFooterHint">可預約專人上門協助打包（10 單位起）</span>
+            <a href="#block-contact" class="font-semibold text-sage-forest hover:underline" data-i18n="bizFooterLink">預約企業諮詢 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       第三大區：3. 費用（滿版透明計價與互動式 20 年時光試算器）
+  ====================================================================== -->
+  <section id="block-pricing" class="story-block bg-sage-mist border-t border-sage-celadon py-20 px-4 sm:px-6 bg-grain">
+    <div class="max-w-6xl mx-auto w-full reveal">
+      <!-- 標題與計價基準 -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-leaf border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="priceTag">
+          3. 透明無隱藏的費用規劃
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest mb-3" data-i18n="priceTitle">
+          以「10GB / 365 天」為一單位，純粹實在
+        </h2>
+        <p class="text-sm sm:text-base text-sage-muted" data-i18n="priceSubtitle">
+          沒有複雜的分級套路，也不綁定強制自動扣款陷阱。保存多少、保存多久，一目了然。
+        </p>
+      </div>
+
+      <!-- 四項清晰收費卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10">
+        <!-- 1. 建立費用 -->
+        <div class="bg-white rounded-3xl p-6 border border-sage-celadon shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold text-sage-muted uppercase tracking-wider mb-2" data-i18n="card1Label">首次封存 · 建立費用</div>
+            <div class="flex items-baseline gap-1 my-2">
+              <span class="text-sm font-medium text-sage-muted">USD</span>
+              <span class="font-serif font-bold text-4xl text-sage-forest">$1.00</span>
+              <span class="text-xs text-sage-muted" data-i18n="perUnit">/ 單位</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mt-3" data-i18n="card1Desc">
+              含首期 365 天完整加密冷儲存、專用上傳工具使用權，以及每月健康檢查報告。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sage-mist text-xs text-sage-muted font-medium" data-i18n="card1Foot">
+            1 單位 = 10GB / 365 天
+          </div>
+        </div>
+
+        <!-- 2. 到期續存 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-amberGlow-warm shadow-soft-green relative flex flex-col justify-between">
+          <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-amberGlow-deep text-white text-[11px] font-semibold shadow-sm" data-i18n="card2Badge">
+            極致超值續存
+          </span>
+          <div>
+            <div class="text-xs font-semibold text-amberGlow-dark uppercase tracking-wider mb-2" data-i18n="card2Label">第 2 年起 · 到期續存</div>
+            <div class="flex items-baseline gap-1 my-2">
+              <span class="text-sm font-medium text-amberGlow-dark">USD</span>
+              <span class="font-serif font-bold text-4xl text-amberGlow-deep">$0.80</span>
+              <span class="text-xs text-sage-muted" data-i18n="perUnit">/ 單位</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mt-3" data-i18n="card2Desc">
+              每期同樣為完整 365 天。極低年費無負擔，輕鬆守護記憶跨越數個十年。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sage-mist text-xs text-amberGlow-dark font-medium" data-i18n="card2Foot">
+            一期 365 天 · 續存更優惠
+          </div>
+        </div>
+
+        <!-- 3. 一次讀取費用 -->
+        <div class="bg-white rounded-3xl p-6 border border-sage-celadon shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold text-sage-muted uppercase tracking-wider mb-2" data-i18n="card3Label">需要取回 · 單次讀取</div>
+            <div class="flex items-baseline gap-1 my-2">
+              <span class="text-sm font-medium text-sage-muted">USD</span>
+              <span class="font-serif font-bold text-4xl text-sage-forest">$2.00</span>
+              <span class="text-xs text-sage-muted" data-i18n="perUnitRead">/ 單位 / 次</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mt-3" data-i18n="card3Desc">
+              平時不讀取零額外費用。需要取回時於網頁申請，48 小時內即可下載並於本地解密還原。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sage-mist text-xs text-sage-muted font-medium" data-i18n="card3Foot">
+            按實際申請次數計費
+          </div>
+        </div>
+
+        <!-- 4. 上門服務 -->
+        <div class="bg-sage-leaf/80 rounded-3xl p-6 border border-sage-border shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold text-sage-forest uppercase tracking-wider mb-2" data-i18n="card4Label">貼心到府 · 專人上門</div>
+            <div class="flex items-baseline gap-1 my-2">
+              <span class="text-sm font-medium text-sage-forest">USD</span>
+              <span class="font-serif font-bold text-4xl text-sage-forest">$10.00</span>
+              <span class="text-xs text-sage-muted" data-i18n="perUnit">/ 單位</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sage-muted leading-relaxed mt-3" data-i18n="card4Desc">
+              專人到府協助整理檔案、執行本地加密上傳或下載解密還原。最適合長輩家庭與忙碌的中小企業。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-sage-border/70 text-xs font-semibold text-sage-forest" data-i18n="card4Foot">
+            ※ 最低 10 單位（100GB）起提供服務
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動式「20 年時光費用試算器」 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-sage-celadon shadow-soft-green">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-6 mb-7 border-b border-sage-celadon/80">
+          <div>
+            <span class="text-xs font-semibold text-amberGlow-dark uppercase tracking-wider">Interactive Time Calculator</span>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-sage-forest mt-0.5" data-i18n="calcTitle">
+              20 年時光費用試算器 — 算算看封存一輩子的記憶要多少錢？
+            </h3>
+          </div>
+          <button type="button" id="resetCalcBtn" class="self-start md:self-auto text-xs px-3.5 py-1.5 rounded-full bg-sage-mist hover:bg-sage-leaf text-sage-muted border border-sage-border transition font-medium" data-i18n="calcReset">
+            重設為 20 年預設值
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 左側控制滑桿區 -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- 滑桿 1：封存容量單位數 (1 ~ 100 單位) -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="unitsRange" class="text-sm font-semibold text-sage-forest" data-i18n="calcUnitsLabel">1. 預計封存容量（1 單位 = 10GB）</label>
+                <span id="unitsPill" class="px-3 py-1 rounded-full bg-sage-leaf text-sage-forest font-bold text-sm">
+                  2 單位（20 GB）
+                </span>
+              </div>
+              <input id="unitsRange" type="range" min="1" max="100" value="2" class="amber-slider" />
+              <div class="flex justify-between text-[11px] text-sage-muted mt-1">
+                <span data-i18n="calcUnitsMin">1 單位 (10GB)</span>
+                <span data-i18n="calcUnitsMid">10 單位 (100GB · 上門門檻)</span>
+                <span data-i18n="calcUnitsMax">100 單位 (1,000GB)</span>
+              </div>
+            </div>
+
+            <!-- 滑桿 2：預計保存年數 (1 ~ 30 年) -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="yearsRange" class="text-sm font-semibold text-sage-forest" data-i18n="calcYearsLabel">2. 預計保存年數（每期 365 天）</label>
+                <span id="yearsPill" class="px-3 py-1 rounded-full bg-amberGlow-light text-amberGlow-dark font-bold text-sm">
+                  20 年
+                </span>
+              </div>
+              <input id="yearsRange" type="range" min="1" max="30" value="20" class="amber-slider" />
+              <div class="flex justify-between text-[11px] text-sage-muted mt-1">
+                <span data-i18n="calcYearsMin">1 年</span>
+                <span data-i18n="calcYearsMid">20 年（推薦長期保存）</span>
+                <span data-i18n="calcYearsMax">30 年</span>
+              </div>
+            </div>
+
+            <!-- 滑桿 3：期間內預計讀取次數 (0 ~ 10 次) -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="readsRange" class="text-sm font-semibold text-sage-forest" data-i18n="calcReadsLabel">3. 保存期間預計申請讀取次數</label>
+                <span id="readsPill" class="px-3 py-1 rounded-full bg-sage-leaf text-sage-forest font-bold text-sm">
+                  1 次
+                </span>
+              </div>
+              <input id="readsRange" type="range" min="0" max="10" value="1" class="amber-slider" />
+              <div class="flex justify-between text-[11px] text-sage-muted mt-1">
+                <span data-i18n="calcReadsMin">0 次（純保存）</span>
+                <span data-i18n="calcReadsMid">1 次（20年後拆封）</span>
+                <span data-i18n="calcReadsMax">10 次</span>
+              </div>
+            </div>
+
+            <!-- 勾選：加購專人上門協助服務 -->
+            <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon flex items-start gap-3">
+              <input id="onsiteCheck" type="checkbox" class="mt-1 w-5 h-5 rounded accent-amberGlow-deep cursor-pointer" />
+              <label for="onsiteCheck" class="cursor-pointer select-none flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-sm font-semibold text-sage-forest" data-i18n="calcOnsiteLabel">4. 加購「專人上門協助上傳／下載服務」</span>
+                  <span class="text-xs font-semibold text-amberGlow-dark">USD $10.00 / unit</span>
+                </div>
+                <p id="onsiteNote" class="text-xs text-sage-muted mt-1" data-i18n="calcOnsiteNote">
+                  勾選後若容量低於 10 單位，系統將自動為您調整為最低服務門檻 10 單位（100GB）。
+                </p>
+              </label>
+            </div>
+          </div>
+
+          <!-- 右側即時試算結果面板 -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-sage-forest to-[#2A4E40] text-white rounded-3xl p-6 sm:p-8 shadow-soft-green">
+            <div class="text-xs uppercase tracking-widest text-sage-celadon mb-1" data-i18n="resHeader">試算費用總覽 (USD)</div>
+            <div id="resHeadline" class="font-serif text-lg sm:text-xl font-semibold text-white mb-5">
+              保存 <span class="text-amberGlow-warm">20 GB</span> 長達 <span class="text-amberGlow-warm">20 年</span>
+            </div>
+
+            <!-- 核心亮點數字 -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 mb-5 border border-white/15">
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="resTotalLabel" class="text-sm text-sage-celadon">20 年總花費僅需</span>
+                <div class="text-right">
+                  <span class="text-sm text-amberGlow-warm font-medium">USD $</span>
+                  <span id="totalCostDisplay" class="font-serif font-bold text-4xl sm:text-5xl text-amberGlow-warm">36.40</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs sm:text-sm">
+                <span class="text-sage-celadon" data-i18n="resAvgLabel">平均每月花費</span>
+                <span id="monthlyAvgPill" class="font-semibold text-white">約 USD $0.15 / 月</span>
+              </div>
+            </div>
+
+            <!-- 明細拆解 -->
+            <div class="space-y-2.5 text-xs sm:text-sm text-sage-celadon">
+              <div class="flex justify-between gap-2">
+                <span data-i18n="resSetupLabel">首年建立費用（含第 1 年保存）：</span>
+                <span class="font-medium text-white shrink-0">USD $<span id="firstYearCostDisplay">2.00</span></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span id="resRenewalLabel">後續 19 年續存費用（$0.80/單位/年）：</span>
+                <span class="font-medium text-white shrink-0">USD $<span id="renewalTotalDisplay">30.40</span></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span id="resReadsLabel">期間讀取費用（1 次 × $2.00/單位）：</span>
+                <span class="font-medium text-white shrink-0">USD $<span id="readsCostDisplay">4.00</span></span>
+              </div>
+              <div id="onsiteRow" class="hidden justify-between gap-2 text-amberGlow-warm">
+                <span data-i18n="resOnsiteLabel">專人上門服務費（$10.00/單位）：</span>
+                <span class="font-semibold shrink-0">USD $<span id="onsiteCostDisplay">0.00</span></span>
+              </div>
+            </div>
+
+            <a href="#block-contact" id="applyPlanBtn" class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-amberGlow-deep hover:bg-amberGlow-warm hover:text-sage-forest text-white font-semibold text-sm transition-all shadow-md">
+              <span data-i18n="resApplyBtn">帶入此試算規格並預約諮詢</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       第四大區：4. 連絡方式（滿版溫馨結尾與線上預約／諮詢表單）
+  ====================================================================== -->
+  <section id="block-contact" class="story-block bg-sage-leaf border-t border-sage-celadon py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto w-full reveal">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="contactTag">
+          4. 連絡方式與預約封存
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug mb-3" data-i18n="contactTitle">
+          現在，就為二十年後的自己，封存第一顆時光琥珀。
+        </h2>
+        <p class="text-sm sm:text-base text-sage-muted" data-i18n="contactSubtitle">
+          無論您想索取本地加密上傳工具，或需要專人到府協助整理大量家庭與企業檔案，歡迎隨時與我們聯繫。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- 左側聯絡資訊卡片 -->
+        <div class="lg:col-span-5 bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-9 border border-sage-celadon shadow-soft-green flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amberGlow-warm to-amberGlow-deep flex items-center justify-center text-white shadow-sm shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C8.5 6.5 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-2.5-7.5-6-12z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-xl text-sage-forest" data-i18n="conciergeTitle">時光琥珀 客戶服務中心</h3>
+                <p class="text-xs text-sage-muted">Time Amber Archival Concierge</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80">
+                <div class="text-xs font-semibold text-sage-muted mb-1" data-i18n="emailLabel">客服與工具索取信箱</div>
+                <div class="flex items-center justify-between gap-2">
+                  <a href="mailto:hello@timeamber.example" class="font-semibold text-sage-forest hover:text-amberGlow-deep transition break-all">
+                    hello@timeamber.example
+                  </a>
+                  <button type="button" id="copyEmailBtn" class="shrink-0 text-xs px-2.5 py-1 rounded-lg bg-white border border-sage-border text-sage-muted hover:text-sage-forest transition" data-i18n="copyBtn">
+                    複製信箱
+                  </button>
+                </div>
+                <p id="copyFeedback" class="hidden text-xs text-amberGlow-dark mt-1" data-i18n="copySuccess">✓ 已複製客服信箱至剪貼簿</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80">
+                <div class="text-xs font-semibold text-sage-muted mb-1" data-i18n="phoneLabel">專線與即時訊息</div>
+                <p class="font-semibold text-sage-forest">+886-2-2345-6789 · LINE / WhatsApp: @timeamber</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80">
+                <div class="text-xs font-semibold text-sage-muted mb-1" data-i18n="hoursLabel">專人服務時間</div>
+                <p class="font-semibold text-sage-forest" data-i18n="hoursValue">週一至週五 09:30 – 18:30（國定假日除外）</p>
+                <p class="text-xs text-sage-muted mt-1" data-i18n="hoursNote">線上網頁查詢與月度自動檢查報告為 24 小時全年無休運作。</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-amberGlow-light border border-amberGlow-warm/60">
+                <div class="text-xs font-semibold text-amberGlow-dark mb-1" data-i18n="onsiteInfoTitle">🚗 專人上門協助服務與區域說明</div>
+                <p class="text-xs sm:text-sm text-sage-forest leading-relaxed" data-i18n="onsiteInfoDesc">
+                  提供都會區專人到府服務（10 單位 / 100GB 起，每單位 USD$10），現場協助整理硬碟照片、執行本地加密上傳，未來需要時亦可預約到府解密還原。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-sage-celadon text-xs text-sage-muted" data-i18n="footerCopy">
+            © 2026 時光琥珀 Time Amber. 讓每一份珍貴記憶，都擁有穿越二十年的力量。
+          </div>
+        </div>
+
+        <!-- 右側線上諮詢與上門服務預約表單 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-sage-celadon shadow-soft-green">
+          <h3 class="font-serif font-bold text-xl sm:text-2xl text-sage-forest mb-2" data-i18n="formTitle">
+            線上諮詢與上門服務預約表單
+          </h3>
+          <p class="text-xs sm:text-sm text-sage-muted mb-6" data-i18n="formSubtitle">
+            填寫下方資訊，我們將於 1 個工作天內透過您指定的管道與您聯繫。
+          </p>
+
+          <form id="contactForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- 姓名 / 稱呼 -->
+              <div>
+                <label for="userName" class="block text-xs sm:text-sm font-semibold text-sage-forest mb-1.5">
+                  <span data-i18n="labelName">姓名 / 稱呼</span> <span class="text-amberGlow-deep">*</span>
+                </label>
+                <input type="text" id="userName" name="userName" required placeholder="例如：林先生 / 陳小姐"
+                  class="w-full px-4 py-3 rounded-xl bg-sage-mist/70 border border-sage-border text-sage-forest placeholder-sage-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-amberGlow-deep focus:bg-white transition" />
+              </div>
+
+              <!-- 聯絡方式 -->
+              <div>
+                <label for="userContact" class="block text-xs sm:text-sm font-semibold text-sage-forest mb-1.5">
+                  <span data-i18n="labelContact">聯絡方式（Email / 手機 / LINE）</span> <span class="text-amberGlow-deep">*</span>
+                </label>
+                <input type="text" id="userContact" name="userContact" required placeholder="例如：name@email.com 或 LINE ID"
+                  class="w-full px-4 py-3 rounded-xl bg-sage-mist/70 border border-sage-border text-sage-forest placeholder-sage-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-amberGlow-deep focus:bg-white transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <!-- 身分選擇 -->
+              <div>
+                <label for="userType" class="block text-xs sm:text-sm font-semibold text-sage-forest mb-1.5" data-i18n="labelUserType">
+                  身分選擇
+                </label>
+                <select id="userType" name="userType"
+                  class="w-full px-3.5 py-3 rounded-xl bg-sage-mist/70 border border-sage-border text-sage-forest text-sm focus:outline-none focus:ring-2 focus:ring-amberGlow-deep focus:bg-white transition">
+                  <option value="individual" data-i18n="optIndividual">🏡 個人珍藏</option>
+                  <option value="business" data-i18n="optBusiness">🏢 小型企業</option>
+                </select>
+              </div>
+
+              <!-- 預計單位數 -->
+              <div>
+                <label for="estUnits" class="block text-xs sm:text-sm font-semibold text-sage-forest mb-1.5" data-i18n="labelEstUnits">
+                  預計封存單位 (10GB/單位)
+                </label>
+                <input type="number" id="estUnits" name="estUnits" min="1" max="500" value="2"
+                  class="w-full px-3.5 py-3 rounded-xl bg-sage-mist/70 border border-sage-border text-sage-forest text-sm focus:outline-none focus:ring-2 focus:ring-amberGlow-deep focus:bg-white transition" />
+              </div>
+
+              <!-- 需求項目 -->
+              <div>
+                <label for="serviceType" class="block text-xs sm:text-sm font-semibold text-sage-forest mb-1.5" data-i18n="labelService">
+                  服務偏好
+                </label>
+                <select id="serviceType" name="serviceType"
+                  class="w-full px-3.5 py-3 rounded-xl bg-sage-mist/70 border border-sage-border text-sage-forest text-sm focus:outline-none focus:ring-2 focus:ring-amberGlow-deep focus:bg-white transition">
+                  <option value="self" data-i18n="optSelfService">自行使用加密上傳工具</option>
+                  <option value="onsite" data-i18n="optOnsiteService">預約專人上門服務（10單位起）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 備註說明 -->
+            <div>
+              <label for="userNote" class="block text-xs sm:text-sm font-semibold text-sage-forest mb-1.5" data-i18n="labelNote">
+                需求與備註說明
+              </label>
+              <textarea id="userNote" name="userNote" rows="3" placeholder="例如：預計封存約 2 單位（20GB）家庭成長影片，保存 20 年；或預約下週到府協助整理舊硬碟..."
+                class="w-full px-4 py-3 rounded-xl bg-sage-mist/70 border border-sage-border text-sage-forest placeholder-sage-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-amberGlow-deep focus:bg-white transition"></textarea>
+            </div>
+
+            <!-- 錯誤提示訊息盒 -->
+            <div id="formErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm" data-i18n="formError">
+              請填寫您的「姓名 / 稱呼」與「聯絡方式」，以便我們與您聯繫。
+            </div>
+
+            <!-- 送出按鈕 -->
+            <button type="submit"
+              class="w-full py-4 px-6 rounded-2xl bg-amberGlow-deep hover:bg-amberGlow-dark text-white font-semibold text-base shadow-amber-glow transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <span data-i18n="formSubmit">送出封存諮詢申請</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </form>
+
+          <!-- 送出成功後的優雅確認畫面 -->
+          <div id="formSuccessBox" class="hidden mt-4 p-6 rounded-2xl bg-sage-mist border border-amberGlow-warm/60 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-amberGlow-deep text-white flex items-center justify-center font-bold shrink-0">✓</span>
+              <div>
+                <h4 class="font-serif font-bold text-lg text-sage-forest" data-i18n="successTitle">已收到您的時光封存諮詢！</h4>
+                <p class="text-xs text-sage-muted" data-i18n="successSubtitle">感謝您信任「時光琥珀」，專員將於 1 個工作天內主動聯繫您。</p>
+              </div>
+            </div>
+            <div id="submittedSummary" class="p-4 rounded-xl bg-white border border-sage-celadon text-xs sm:text-sm text-sage-forest space-y-1.5 leading-relaxed">
+              <!-- JS 動態填入摘要 -->
+            </div>
+            <button type="button" id="resetFormBtn" class="text-xs font-semibold text-amberGlow-dark hover:underline" data-i18n="successReset">
+              ← 修改或填寫另一筆諮詢
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互動與多語系腳本 (i18n + 試算器 + 表單 + 捲動動畫) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 1. 完整中英雙語字典 (Traditional Chinese & English)
+      // =========================================================================
+      const i18n = {
+        'zh-TW': {
+          pageTitle: '時光琥珀 Time Amber｜把容易消逝的數位記憶，封存成二十年後依然溫熱的琥珀',
+          brandTitle: '時光琥珀',
+          navIntro: '1. 產品介紹',
+          navFeatures: '2. 特色',
+          navPricing: '3. 費用',
+          navContact: '4. 連絡方式',
+          navCta: '立即封存',
+          dot1A: '1A. 時光序曲',
+          dot1B: '1B. 情懷故事',
+          dot1C: '1C. 六大運作機制',
+          dot2: '2. 核心特色',
+          dot3: '3. 費用與試算',
+          dot4: '4. 連絡方式',
+
+          // Block 1A: Hero
+          heroBadge: '1. 產品介紹 · 跨世代長期數位保存',
+          heroTitle: '把容易消逝的數位記憶，封存成二十年後依然溫熱的琥珀',
+          heroSubtitle: '專為跨世代長期保存打造的零知識加密冷儲存服務。不懼換機遺失、無須高昂月費，以每單位 10GB / 365 天僅 USD$0.80 起的極致親民代價，讓珍貴記憶與企業歷史安穩穿越歲月。',
+          heroBtnStart: '開始封存時光',
+          heroBtnCalc: '試算 20 年費用',
+          trust1: '本地先加密再上傳',
+          trust2: '每月自動完整性巡檢',
+          trust3: '專為 20 年以上保存設計',
+          heroCapsuleQuote: '「歲月流轉，記憶依舊清澈」',
+          scrollHint: '向下滑動',
+
+          // Block 1B: Story
+          storyTag: '為什麼需要時光琥珀？',
+          storyTitle: '我們換過無數支手機，卻差點弄丟了整段人生。',
+          storyP1: '回想一下：我們平均每三年換一次手機、每五年淘汰一台電腦。每次換機時，總在深夜忙著挑選「哪些照片要搬過去、哪些先留在舊硬碟裡」。',
+          storyP2: '幾年過去，躺在抽屜深處的外接硬碟悄悄受潮、讀取頭老化；遺忘的雲端帳號密碼、以及每年不斷調漲的雲端月租費，讓人一旦忘記續約或空間爆滿，珍貴檔案便面臨被清空的風險。那些孩子剛學會走路的搖晃影片、父母泛黃的老照片、創業第一天簽下的合約，往往就在一次次「資料搬家」的疏忽中悄然消逝。',
+          storyQuoteTitle: '「就像遠古松脂溫柔包覆一朵花，歷經歲月凝結成永恆不朽的琥珀。」',
+          storyQuoteBody: '我們不追求花俏的即時串流，也不向您收取昂貴的頻寬月租。時光琥珀用最純粹、極簡且極低成本的冷儲存技術，為您的加密檔案打造一座靜謐的時光寶庫——平日安靜沉睡、每月自動體檢，直到二十年後的某個午後，當您再次開啟，畫面依然如當初般清晰動人。',
+          pain1Title: '❌ 傳統外接硬碟',
+          pain1Desc: '受潮、磁頭損壞、接頭淘汰，十年後常常再也讀不到。',
+          pain2Title: '❌ 一般雲端訂閱',
+          pain2Desc: '年年繳交高昂月費，隱私暴露於平台掃描，忘記密碼或停繳即遺失。',
+          pain3Title: '✨ 時光琥珀封存',
+          pain3Desc: '本地先加密，每年每 10GB 僅 $0.80，專為跨越 20 年而生。',
+
+          // Block 1C: 6-Step Workflow
+          wfTag: '透明安心的完整生命週期',
+          wfTitle: '從封存到二十年後開啟，六大核心運作機制',
+          wfSubtitle: '所有資料在離開您的電腦前即完成加密，您始終掌握百分之百的資料主權。',
+          wf1Badge: '零知識隱私',
+          wf1Title: '本地打包加密',
+          wf1Desc: '資料離開您的設備前，先於本地端完成高強度加密打包。金鑰由您親自保管，連我們也無法讀取內容，隱私百分之百掌握在您手中。',
+          wf2Badge: '穩定傳輸',
+          wf2Title: '專用工具上傳',
+          wf2Desc: '透過簡潔穩定的專用上傳工具，支援斷點續傳與自動校驗，將加密後的琥珀檔案安心送入多重冗餘的時光保存庫。',
+          wf3Badge: '主動守護',
+          wf3Title: '網頁查看與月度檢查報告',
+          wf3Desc: '平時隨時可登入網頁查看封存狀態與剩餘天數；系統每月自動執行位元級完整性校驗，並定期寄發「月度健康檢查報告」。',
+          wf4Badge: '48小時解凍',
+          wf4Title: '申請取回與 48 小時解凍',
+          wf4Desc: '需要取下回味或調閱時，於網頁送出申請；48 小時內即可在網頁取得專屬載點，於本地下載、輸入金鑰解密並完整還原。',
+          wf5Badge: '絕對主權',
+          wf5Title: '隨時可刪除',
+          wf5Desc: '您擁有資料的絕對控制權，不綁長約、無違約金。當檔案不再需要保存時，隨時可於網頁一鍵申請徹底銷毀刪除。',
+          wf6Badge: '清晰迭代',
+          wf6Title: '版本更新機制',
+          wf6Desc: '若需更新存檔內容，規則簡單透明——直接刪除舊版檔案、上傳新版檔案，並自新版上傳日起重新起算 365 天保存週期。',
+
+          // Section 2: Features
+          featTag: '2. 服務特色與應用場景',
+          featTitle: '長期穩定低成本保存資料，讓時光在 20 年後還看得到。',
+          featSubtitle: '不再於換手機、換電腦的過程中消失。我們為「個人家庭」與「小型企業」量身打造最安心的長期保存方案。',
+          pillar1Title: '跨越 20 年的穩定度',
+          pillar1Desc: '專為冷資料保存設計的冗餘架構與每月主動巡檢，對抗數位遺忘與硬體老化。',
+          pillar2Title: '零知識本地加密',
+          pillar2Desc: '先於個人端加密、再上傳雲端，杜絕任何第三方或駭客窺探的可能。',
+          pillar3Title: '無負擔的極低成本',
+          pillar3Desc: '捨棄昂貴的即時串流頻寬費，將每一分預算專注於「長久安穩地保存」。',
+          indBadge: '🏡 對個人 · 守護一生一次的記憶',
+          indTitle: '每年為家人封存一顆琥珀，二十年後一起拆封',
+          indDesc: '把散落在不同手機、舊電腦裡的珍貴片段，每年底整理成一份「年度時光包」。二十年後孩子長大成人時，這些畫面依然完整無缺。',
+          indItem1Title: '年度相片、影片',
+          indItem1Desc: '孩子的成長紀錄、全家出遊、婚禮與節日影像，高畫質原檔安心封存，不因通訊軟體壓縮而模糊。',
+          indItem2Title: '重要文件',
+          indItem2Desc: '房產權狀掃描、長期保險保單、學經歷證書、家族族譜與重要契約備份，安全私密且永不遺失。',
+          indFooterHint: '建議容量：1 ～ 5 單位 (10GB ~ 50GB)',
+          indFooterLink: '試算個人方案 →',
+          bizBadge: '🏢 對小公司 · 輕量合規的企業時光庫',
+          bizTitle: '不需自建昂貴機房，也能妥善保存二十年企業資產',
+          bizDesc: '針對新創團隊、工作室與中小企業，提供極低維護成本的冷儲存歸檔庫，完美解決法規年限保存與人員異動造成的檔案斷層。',
+          bizItem1Title: '審計保存資料',
+          bizItem1Desc: '符合法規年限要求的歷年帳務憑證、報稅紀錄、財務報表與稽核備查檔案，每月附有完整性報告。',
+          bizItem2Title: '經營歷史文件',
+          bizItem2Desc: '公司創立初期的品牌故事、初代產品設計手稿、重要里程碑照片與媒體報導紀錄。',
+          bizItem3Title: '重要文件',
+          bizItem3Desc: '大型客戶合約正本數位檔、專利與商標技術文件、股東名冊與董事會核心決議紀錄。',
+          bizFooterHint: '可預約專人上門協助打包（10 單位起）',
+          bizFooterLink: '預約企業諮詢 →',
+
+          // Section 3: Pricing & Calculator
+          priceTag: '3. 透明無隱藏的費用規劃',
+          priceTitle: '以「10GB / 365 天」為一單位，純粹實在',
+          priceSubtitle: '沒有複雜的分級套路，也不綁定強制自動扣款陷阱。保存多少、保存多久，一目了然。',
+          perUnit: '/ 單位',
+          perUnitRead: '/ 單位 / 次',
+          card1Label: '首次封存 · 建立費用',
+          card1Desc: '含首期 365 天完整加密冷儲存、專用上傳工具使用權，以及每月健康檢查報告。',
+          card1Foot: '1 單位 = 10GB / 365 天',
+          card2Badge: '極致超值續存',
+          card2Label: '第 2 年起 · 到期續存',
+          card2Desc: '每期同樣為完整 365 天。極低年費無負擔，輕鬆守護記憶跨越數個十年。',
+          card2Foot: '一期 365 天 · 續存更優惠',
+          card3Label: '需要取回 · 單次讀取',
+          card3Desc: '平時不讀取零額外費用。需要取回時於網頁申請，48 小時內即可下載並於本地解密還原。',
+          card3Foot: '按實際申請次數計費',
+          card4Label: '貼心到府 · 專人上門',
+          card4Desc: '專人到府協助整理檔案、執行本地加密上傳或下載解密還原。最適合長輩家庭與忙碌的中小企業。',
+          card4Foot: '※ 最低 10 單位（100GB）起提供服務',
+
+          calcTitle: '20 年時光費用試算器 — 算算看封存一輩子的記憶要多少錢？',
+          calcReset: '重設為 20 年預設值',
+          calcUnitsLabel: '1. 預計封存容量（1 單位 = 10GB）',
+          calcUnitsMin: '1 單位 (10GB)',
+          calcUnitsMid: '10 單位 (100GB · 上門門檻)',
+          calcUnitsMax: '100 單位 (1,000GB)',
+          calcYearsLabel: '2. 預計保存年數（每期 365 天）',
+          calcYearsMin: '1 年',
+          calcYearsMid: '20 年（推薦長期保存）',
+          calcYearsMax: '30 年',
+          calcReadsLabel: '3. 保存期間預計申請讀取次數',
+          calcReadsMin: '0 次（純保存）',
+          calcReadsMid: '1 次（20年後拆封）',
+          calcReadsMax: '10 次',
+          calcOnsiteLabel: '4. 加購「專人上門協助上傳／下載服務」',
+          calcOnsiteNote: '勾選後若容量低於 10 單位，系統將自動為您調整為最低服務門檻 10 單位（100GB）。',
+          resHeader: '試算費用總覽 (USD)',
+          resAvgLabel: '平均每月花費',
+          resSetupLabel: '首年建立費用（含第 1 年保存）：',
+          resOnsiteLabel: '專人上門服務費（$10.00/單位）：',
+          resApplyBtn: '帶入此試算規格並預約諮詢',
+
+          // Dynamic Calculator Formatters
+          fmtUnitsPill: (u, gb) => `${u} 單位（${gb.toLocaleString()} GB）`,
+          fmtYearsPill: (y) => `${y} 年`,
+          fmtReadsPill: (r) => `${r} 次`,
+          fmtResHeadline: (gb, y) => `保存 <span class="text-amberGlow-warm">${gb.toLocaleString()} GB</span> 長達 <span class="text-amberGlow-warm">${y} 年</span>`,
+          fmtResTotalLabel: (y) => `${y} 年總花費僅需`,
+          fmtMonthlyAvg: (avg) => `約 USD $${avg} / 月`,
+          fmtRenewalLabel: (ry) => `後續 ${ry} 年續存費用（$0.80/單位/年）：`,
+          fmtReadsLabel: (r) => `期間讀取費用（${r} 次 × $2.00/單位）：`,
+          fmtPlanNote: (u, gb, y, r, onsite, total) =>
+            `【試算方案帶入】預計封存 ${u} 單位（${gb}GB），預計保存 ${y} 年，期間讀取 ${r} 次${onsite ? '，需加購專人上門協助服務' : ''}。系統試算總費用約 USD $${total}。`,
+
+          // Section 4: Contact
+          contactTag: '4. 連絡方式與預約封存',
+          contactTitle: '現在，就為二十年後的自己，封存第一顆時光琥珀。',
+          contactSubtitle: '無論您想索取本地加密上傳工具，或需要專人到府協助整理大量家庭與企業檔案，歡迎隨時與我們聯繫。',
+          conciergeTitle: '時光琥珀 客戶服務中心',
+          emailLabel: '客服與工具索取信箱',
+          copyBtn: '複製信箱',
+          copySuccess: '✓ 已複製客服信箱至剪貼簿',
+          phoneLabel: '專線與即時訊息',
+          hoursLabel: '專人服務時間',
+          hoursValue: '週一至週五 09:30 – 18:30（國定假日除外）',
+          hoursNote: '線上網頁查詢與月度自動檢查報告為 24 小時全年無休運作。',
+          onsiteInfoTitle: '🚗 專人上門協助服務與區域說明',
+          onsiteInfoDesc: '提供都會區專人到府服務（10 單位 / 100GB 起，每單位 USD$10），現場協助整理硬碟照片、執行本地加密上傳，未來需要時亦可預約到府解密還原。',
+          footerCopy: '© 2026 時光琥珀 Time Amber. 讓每一份珍貴記憶，都擁有穿越二十年的力量。',
+
+          formTitle: '線上諮詢與上門服務預約表單',
+          formSubtitle: '填寫下方資訊，我們將於 1 個工作天內透過您指定的管道與您聯繫。',
+          labelName: '姓名 / 稱呼',
+          phName: '例如：林先生 / 陳小姐',
+          labelContact: '聯絡方式（Email / 手機 / LINE）',
+          phContact: '例如：name@email.com 或 LINE ID',
+          labelUserType: '身分選擇',
+          optIndividual: '🏡 個人珍藏',
+          optBusiness: '🏢 小型企業',
+          labelEstUnits: '預計封存單位 (10GB/單位)',
+          labelService: '服務偏好',
+          optSelfService: '自行使用加密上傳工具',
+          optOnsiteService: '預約專人上門服務（10單位起）',
+          labelNote: '需求與備註說明',
+          phNote: '例如：預計封存約 2 單位（20GB）家庭成長影片，保存 20 年；或預約下週到府協助整理舊硬碟...',
+          formError: '請填寫您的「姓名 / 稱呼」與「聯絡方式」，以便我們與您聯繫。',
+          formSubmit: '送出封存諮詢申請',
+          successTitle: '已收到您的時光封存諮詢！',
+          successSubtitle: '感謝您信任「時光琥珀」，專員將於 1 個工作天內主動聯繫您。',
+          successReset: '← 修改或填寫另一筆諮詢',
+          fmtSummary: (name, uTypeText, contact, units, svcText, note) => `
+            <div><strong>申請人：</strong>${name}（${uTypeText}）</div>
+            <div><strong>聯絡管道：</strong>${contact}</div>
+            <div><strong>預計容量：</strong>${units} 單位（${units * 10} GB）</div>
+            <div><strong>服務偏好：</strong>${svcText}</div>
+            <div><strong>需求備註：</strong>${note}</div>
+          `
+        },
+
+        'en': {
+          pageTitle: 'Time Amber｜Seal Fleeting Digital Memories into Amber That Remains Warm 20 Years From Now',
+          brandTitle: 'Time Amber',
+          navIntro: '1. Intro',
+          navFeatures: '2. Features',
+          navPricing: '3. Pricing',
+          navContact: '4. Contact',
+          navCta: 'Preserve Now',
+          dot1A: '1A. Overture',
+          dot1B: '1B. Our Story',
+          dot1C: '1C. 6-Step Workflow',
+          dot2: '2. Core Features',
+          dot3: '3. Pricing & Calculator',
+          dot4: '4. Contact Us',
+
+          // Block 1A: Hero
+          heroBadge: '1. Introduction · Multi-Generational Digital Preservation',
+          heroTitle: 'Seal Fleeting Digital Memories into Amber That Remains Warm 20 Years From Now',
+          heroSubtitle: 'Zero-knowledge encrypted cold storage built for multi-decade preservation. Immune to phone upgrades and steep monthly subscriptions—starting at just USD $0.80 / 10GB per year so your family milestones and company history endure across generations.',
+          heroBtnStart: 'Start Preserving',
+          heroBtnCalc: 'Calculate 20-Year Cost',
+          trust1: 'Local Encryption First',
+          trust2: 'Monthly Integrity Audits',
+          trust3: 'Built for 20+ Year Archiving',
+          heroCapsuleQuote: '“Time flows on, yet memories stay crystal clear.”',
+          scrollHint: 'Scroll Down',
+
+          // Block 1B: Story
+          storyTag: 'Why Time Amber?',
+          storyTitle: 'We have upgraded countless phones, yet nearly misplaced an entire lifetime.',
+          storyP1: 'Think about it: we replace our smartphones every three years and retire laptops every five. With every upgrade comes a late-night rush deciding which photos to migrate and which to leave behind on an aging drive.',
+          storyP2: 'Years later, external hard drives tucked in drawers suffer from humidity and mechanical decay. Forgotten cloud passwords and rising monthly subscription fees threaten your irreplaceable files the moment a payment lapses. A child’s first steps, faded family portraits, and founding contracts quietly vanish between device migrations.',
+          storyQuoteTitle: '“Like ancient pine resin gently enveloping a blossom, crystallizing over time into eternal amber.”',
+          storyQuoteBody: 'We don’t chase flashy real-time streaming or charge heavy bandwidth markups. Time Amber uses pure, ultra-low-cost cold archival storage to build a serene vault for your encrypted memories—sleeping quietly, verified every month, and ready to open as vividly as day one even twenty years later.',
+          pain1Title: '❌ External Hard Drives',
+          pain1Desc: 'Prone to humidity, head crashes, and obsolete connectors—often unreadable after 10 years.',
+          pain2Title: '❌ Standard Cloud Subscriptions',
+          pain2Desc: 'Escalating annual fees, platform scanning, and total data loss if payments or passwords lapse.',
+          pain3Title: '✨ Time Amber Vault',
+          pain3Desc: 'Encrypted locally first. Just $0.80/yr per 10GB—engineered to endure 20+ years.',
+
+          // Block 1C: 6-Step Workflow
+          wfTag: 'Transparent End-to-End Lifecycle',
+          wfTitle: 'From Sealing Today to Opening 20 Years Later: 6 Simple Mechanisms',
+          wfSubtitle: 'Every file is encrypted on your own device before upload—giving you 100% sovereign ownership.',
+          wf1Badge: 'Zero-Knowledge',
+          wf1Title: 'Local Packaging & Encryption',
+          wf1Desc: 'Files are packaged and strongly encrypted locally on your device before leaving your hands. You hold the keys—even we cannot view your contents.',
+          wf2Badge: 'Reliable Transfer',
+          wf2Title: 'Dedicated Upload Tool',
+          wf2Desc: 'A clean, resilient upload client with resume support and checksum verification sends your encrypted amber capsule safely into redundant cold storage.',
+          wf3Badge: 'Active Care',
+          wf3Title: 'Web Status & Monthly Health Reports',
+          wf3Desc: 'Monitor remaining days and vault status anytime on the web dashboard, backed by automated monthly bit-level integrity checks and health reports.',
+          wf4Badge: '48-Hr Thaw',
+          wf4Title: '48-Hour Retrieval & Local Decryption',
+          wf4Desc: 'Whenever you wish to revisit an archive, request retrieval online. Within 48 hours, download your capsule from the web, decrypt locally, and restore.',
+          wf5Badge: 'Full Autonomy',
+          wf5Title: 'Delete Anytime',
+          wf5Desc: 'No lock-in contracts or cancellation penalties. You retain complete control to permanently erase your archives on demand via the web portal.',
+          wf6Badge: 'Clean Versioning',
+          wf6Title: 'Seamless Version Updates',
+          wf6Desc: 'Updating an archive is straightforward: delete the previous version, upload the new encrypted package, and start a fresh 365-day preservation cycle.',
+
+          // Section 2: Features
+          featTag: '2. Features & Use Cases',
+          featTitle: 'Long-term, rock-solid, ultra-low-cost preservation so your moments remain visible 20 years later.',
+          featSubtitle: 'Never lose precious files during phone or computer upgrades again. Tailored for both families and small businesses.',
+          pillar1Title: '20+ Year Durability',
+          pillar1Desc: 'Redundant cold-storage architecture paired with monthly automated integrity verification fights bit rot.',
+          pillar2Title: 'Zero-Knowledge Privacy',
+          pillar2Desc: 'Client-side encryption ensures zero third-party access or unauthorized scanning.',
+          pillar3Title: 'Ultra-Low Archival Cost',
+          pillar3Desc: 'By eliminating costly instant-streaming overhead, every dollar goes strictly toward safe longevity.',
+          indBadge: '🏡 For Individuals · Guard Once-in-a-Lifetime Memories',
+          indTitle: 'Seal an annual amber capsule for your family—unbox it together 20 years later',
+          indDesc: 'Gather scattered photos and videos from old phones and laptops at year-end into one timeless package that stays intact when your children grow up.',
+          indItem1Title: 'Annual Photos & Milestone Videos',
+          indItem1Desc: 'Preserve full-resolution originals of childhood milestones, family trips, weddings, and holidays without messaging-app compression.',
+          indItem2Title: 'Important Personal Documents',
+          indItem2Desc: 'Safeguard property deeds, long-term insurance policies, academic diplomas, family genealogy, and personal contracts.',
+          indFooterHint: 'Recommended: 1 – 5 Units (10GB – 50GB)',
+          indFooterLink: 'Calculate Personal Plan →',
+          bizBadge: '🏢 For Small Businesses · Lean Compliance Archive',
+          bizTitle: 'Preserve 20 years of company records without maintaining expensive servers',
+          bizDesc: 'Designed for startups, studios, and SMBs needing low-maintenance cold archiving that survives staff turnover and meets statutory retention rules.',
+          bizItem1Title: 'Audit & Compliance Archive Records',
+          bizItem1Desc: 'Multi-year accounting ledgers, tax filings, financial statements, and audit trails—complete with monthly integrity reports.',
+          bizItem2Title: 'Company Operational History',
+          bizItem2Desc: 'Founding brand stories, early product schematics, milestone photography, and historical press archives.',
+          bizItem3Title: 'Critical Business Files',
+          bizItem3Desc: 'Signed enterprise contracts, patent and trademark filings, shareholder registries, and board resolutions.',
+          bizFooterHint: 'On-site concierge packing available (10+ units)',
+          bizFooterLink: 'Book Business Consultation →',
+
+          // Section 3: Pricing & Calculator
+          priceTag: '3. Transparent, No-Surprise Pricing',
+          priceTitle: 'Simple Unit Standard: 10GB / 365 Days',
+          priceSubtitle: 'No confusing tiers or hidden auto-billing traps. Pay strictly for the capacity and years you preserve.',
+          perUnit: '/ unit',
+          perUnitRead: '/ unit / retrieval',
+          card1Label: 'Initial Seal · Setup Fee',
+          card1Desc: 'Includes your first 365 days of encrypted cold storage, upload tool access, and monthly health reports.',
+          card1Foot: '1 Unit = 10GB / 365 Days',
+          card2Badge: 'Best Long-Term Value',
+          card2Label: 'Year 2+ · Annual Renewal',
+          card2Desc: 'Each renewal covers another full 365-day cycle at an effortless rate built for multi-decade preservation.',
+          card2Foot: '365-Day Cycle · Lower Renewal Rate',
+          card3Label: 'On-Demand · Single Retrieval',
+          card3Desc: 'Zero ongoing egress fees while stored. Request online when needed and download within 48 hours to decrypt locally.',
+          card3Foot: 'Billed only when requested',
+          card4Label: 'White-Glove · On-Site Service',
+          card4Desc: 'In-person specialist assistance for organizing files, local encryption upload, or decryption retrieval.',
+          card4Foot: '※ Minimum 10 units (100GB) required',
+
+          calcTitle: '20-Year Time Cost Calculator — See How Little Forever Costs',
+          calcReset: 'Reset to 20-Year Default',
+          calcUnitsLabel: '1. Storage Capacity (1 Unit = 10GB)',
+          calcUnitsMin: '1 Unit (10GB)',
+          calcUnitsMid: '10 Units (100GB · On-Site Min)',
+          calcUnitsMax: '100 Units (1,000GB)',
+          calcYearsLabel: '2. Preservation Duration (365 Days / Year)',
+          calcYearsMin: '1 Year',
+          calcYearsMid: '20 Years (Recommended)',
+          calcYearsMax: '30 Years',
+          calcReadsLabel: '3. Expected Retrievals During Period',
+          calcReadsMin: '0 (Pure Archive)',
+          calcReadsMid: '1 (Unbox at Year 20)',
+          calcReadsMax: '10 Retrievals',
+          calcOnsiteLabel: '4. Add On-Site Concierge Upload / Download Assistance',
+          calcOnsiteNote: 'When checked, capacities below 10 units automatically adjust to the 10-unit (100GB) service minimum.',
+          resHeader: 'Estimated Cost Summary (USD)',
+          resAvgLabel: 'Average Monthly Cost',
+          resSetupLabel: 'Initial Setup (Includes Year 1 Storage):',
+          resOnsiteLabel: 'On-Site Concierge Service ($10.00/unit):',
+          resApplyBtn: 'Apply Estimate to Consultation Form',
+
+          // Dynamic Calculator Formatters
+          fmtUnitsPill: (u, gb) => `${u} ${u === 1 ? 'Unit' : 'Units'} (${gb.toLocaleString()} GB)`,
+          fmtYearsPill: (y) => `${y} ${y === 1 ? 'Year' : 'Years'}`,
+          fmtReadsPill: (r) => `${r} ${r === 1 ? 'Time' : 'Times'}`,
+          fmtResHeadline: (gb, y) => `Preserve <span class="text-amberGlow-warm">${gb.toLocaleString()} GB</span> for <span class="text-amberGlow-warm">${y} ${y === 1 ? 'Year' : 'Years'}</span>`,
+          fmtResTotalLabel: (y) => `Total ${y}-Year Cost`,
+          fmtMonthlyAvg: (avg) => `~ USD $${avg} / mo`,
+          fmtRenewalLabel: (ry) => `Subsequent ${ry} ${ry === 1 ? 'Yr' : 'Yrs'} Renewal ($0.80/unit/yr):`,
+          fmtReadsLabel: (r) => `Retrieval Fees (${r} × $2.00/unit):`,
+          fmtPlanNote: (u, gb, y, r, onsite, total) =>
+            `[Calculator Plan] Est. ${u} unit(s) (${gb}GB) for ${y} year(s), ${r} retrieval(s)${onsite ? ', with On-Site Concierge Assistance' : ''}. Estimated Total: USD $${total}.`,
+
+          // Section 4: Contact
+          contactTag: '4. Contact & Reservation',
+          contactTitle: 'Seal Your First Time Amber Capsule for Your Future Self Today.',
+          contactSubtitle: 'Whether you want our local encryption upload tool or in-person concierge assistance for family or business archives, reach out anytime.',
+          conciergeTitle: 'Time Amber Concierge Center',
+          emailLabel: 'Support & Tool Request Email',
+          copyBtn: 'Copy Email',
+          copySuccess: '✓ Email address copied to clipboard',
+          phoneLabel: 'Phone & Messaging',
+          hoursLabel: 'Concierge Hours',
+          hoursValue: 'Mon – Fri, 09:30 – 18:30 (Excl. Public Holidays)',
+          hoursNote: 'Web dashboard monitoring and monthly automated integrity audits run 24/7 year-round.',
+          onsiteInfoTitle: '🚗 On-Site Concierge Service & Coverage',
+          onsiteInfoDesc: 'Available across metro areas for archives of 10+ units (100GB+) at USD $10/unit. Our specialists assist on-site with file organization, local encryption upload, and future retrieval decryption.',
+          footerCopy: '© 2026 Time Amber. Giving every precious memory the strength to endure twenty years.',
+
+          formTitle: 'Online Consultation & On-Site Service Reservation',
+          formSubtitle: 'Complete the form below and our archival specialist will respond within 1 business day.',
+          labelName: 'Full Name / Title',
+          phName: 'e.g., Alex Chen / Ms. Lin',
+          labelContact: 'Contact Info (Email / Phone / WhatsApp / LINE)',
+          phContact: 'e.g., alex@email.com or +1-555-0199',
+          labelUserType: 'Account Type',
+          optIndividual: '🏡 Individual / Family',
+          optBusiness: '🏢 Small Business',
+          labelEstUnits: 'Estimated Units (10GB/unit)',
+          labelService: 'Service Preference',
+          optSelfService: 'Self-Service Encryption Tool',
+          optOnsiteService: 'On-Site Concierge (10+ Units)',
+          labelNote: 'Notes & Preservation Goals',
+          phNote: 'e.g., Planning to archive 2 units (20GB) of family videos for 20 years, or requesting on-site help next week...',
+          formError: 'Please provide both your Name and Contact Information so we can reach you.',
+          formSubmit: 'Submit Archival Inquiry',
+          successTitle: 'Archival Consultation Received!',
+          successSubtitle: 'Thank you for trusting Time Amber. A specialist will reach out within 1 business day.',
+          successReset: '← Edit or Submit Another Inquiry',
+          fmtSummary: (name, uTypeText, contact, units, svcText, note) => `
+            <div><strong>Applicant:</strong> ${name} (${uTypeText})</div>
+            <div><strong>Contact:</strong> ${contact}</div>
+            <div><strong>Estimated Capacity:</strong> ${units} unit(s) (${units * 10} GB)</div>
+            <div><strong>Service Preference:</strong> ${svcText}</div>
+            <div><strong>Notes:</strong> ${note}</div>
+          `
+        }
+      };
+
+      // =========================================================================
+      // 2. 語言狀態管理與即時切換函數
+      // =========================================================================
+      let currentLang = 'zh-TW';
+      try {
+        const savedLang = localStorage.getItem('timeAmberLang');
+        if (savedLang === 'zh-TW' || savedLang === 'en') {
+          currentLang = savedLang;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      const langZhBtn = document.getElementById('langZhBtn');
+      const langEnBtn = document.getElementById('langEnBtn');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        try {
+          localStorage.setItem('timeAmberLang', lang);
+        } catch (e) {}
+
+        const dict = i18n[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+
+        // 更新所有帶有 data-i18n 的靜態文案
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // 更新表單 Placeholders
+        document.getElementById('userName').placeholder = dict.phName;
+        document.getElementById('userContact').placeholder = dict.phContact;
+        document.getElementById('userNote').placeholder = dict.phNote;
+
+        // 更新切換膠囊按鈕高亮樣式
+        if (lang === 'zh-TW') {
+          langZhBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all bg-sage-forest text-white shadow-sm';
+          langEnBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-sage-muted hover:text-sage-forest';
+        } else {
+          langEnBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all bg-sage-forest text-white shadow-sm';
+          langZhBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-sage-muted hover:text-sage-forest';
+        }
+
+        // 重新渲染試算器動態雙語文字
+        updateCalculator();
+      }
+
+      langZhBtn.addEventListener('click', () => applyLanguage('zh-TW'));
+      langEnBtn.addEventListener('click', () => applyLanguage('en'));
+
+      // =========================================================================
+      // 3. 手機版漢堡選單控制
+      // =========================================================================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isCurrentlyHidden = mobileMenuPanel.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isCurrentlyHidden;
+
+        if (shouldOpen) {
+          mobileMenuPanel.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileMenuPanel.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // =========================================================================
+      // 4. 捲動淡入動畫 & 右側圓點進度指示器
+      // =========================================================================
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const sections = ['block-hero', 'block-story', 'block-workflow', 'block-features', 'block-pricing', 'block-contact'];
+      const dots = document.querySelectorAll('.dot-indicator');
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            dots.forEach((dot) => {
+              const span = dot.querySelector('span');
+              if (dot.dataset.target === id) {
+                span.classList.remove('bg-sage-border', 'w-2.5', 'h-2.5');
+                span.classList.add('bg-amberGlow-deep', 'w-3.5', 'h-3.5', 'ring-4', 'ring-amberGlow-warm/30');
+              } else {
+                span.classList.add('bg-sage-border', 'w-2.5', 'h-2.5');
+                span.classList.remove('bg-amberGlow-deep', 'w-3.5', 'h-3.5', 'ring-4', 'ring-amberGlow-warm/30');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
+
+      // =========================================================================
+      // 5. 互動式 20 年時光費用試算器
+      // =========================================================================
+      const unitsRange = document.getElementById('unitsRange');
+      const yearsRange = document.getElementById('yearsRange');
+      const readsRange = document.getElementById('readsRange');
+      const onsiteCheck = document.getElementById('onsiteCheck');
+      const resetCalcBtn = document.getElementById('resetCalcBtn');
+      const applyPlanBtn = document.getElementById('applyPlanBtn');
+
+      const unitsPill = document.getElementById('unitsPill');
+      const yearsPill = document.getElementById('yearsPill');
+      const readsPill = document.getElementById('readsPill');
+      const resHeadline = document.getElementById('resHeadline');
+      const resTotalLabel = document.getElementById('resTotalLabel');
+      const totalCostDisplay = document.getElementById('totalCostDisplay');
+      const monthlyAvgPill = document.getElementById('monthlyAvgPill');
+      const firstYearCostDisplay = document.getElementById('firstYearCostDisplay');
+      const resRenewalLabel = document.getElementById('resRenewalLabel');
+      const renewalTotalDisplay = document.getElementById('renewalTotalDisplay');
+      const resReadsLabel = document.getElementById('resReadsLabel');
+      const readsCostDisplay = document.getElementById('readsCostDisplay');
+      const onsiteRow = document.getElementById('onsiteRow');
+      const onsiteCostDisplay = document.getElementById('onsiteCostDisplay');
+
+      function updateCalculator() {
+        const dict = i18n[currentLang];
+        let units = parseInt(unitsRange.value, 10);
+        const years = parseInt(yearsRange.value, 10);
+        const reads = parseInt(readsRange.value, 10);
+        const hasOnsite = onsiteCheck.checked;
+
+        // 勾選上門服務時，自動強制至少 10 單位
+        if (hasOnsite && units < 10) {
+          units = 10;
+          unitsRange.value = 10;
+        }
+
+        const gb = units * 10;
+        const firstYearCost = units * 1.00;
+        const renewalYears = Math.max(0, years - 1);
+        const renewalTotal = units * 0.80 * renewalYears;
+        const readsCost = units * 2.00 * reads;
+        const onsiteCost = hasOnsite ? units * 10.00 : 0;
+
+        const grandTotal = firstYearCost + renewalTotal + readsCost + onsiteCost;
+        const monthlyAvg = (grandTotal / (years * 12)).toFixed(2);
+
+        unitsPill.textContent = dict.fmtUnitsPill(units, gb);
+        yearsPill.textContent = dict.fmtYearsPill(years);
+        readsPill.textContent = dict.fmtReadsPill(reads);
+
+        resHeadline.innerHTML = dict.fmtResHeadline(gb, years);
+        resTotalLabel.textContent = dict.fmtResTotalLabel(years);
+        totalCostDisplay.textContent = grandTotal.toFixed(2);
+        monthlyAvgPill.textContent = dict.fmtMonthlyAvg(monthlyAvg);
+
+        firstYearCostDisplay.textContent = firstYearCost.toFixed(2);
+        resRenewalLabel.textContent = dict.fmtRenewalLabel(renewalYears);
+        renewalTotalDisplay.textContent = renewalTotal.toFixed(2);
+        resReadsLabel.textContent = dict.fmtReadsLabel(reads);
+        readsCostDisplay.textContent = readsCost.toFixed(2);
+
+        if (hasOnsite) {
+          onsiteRow.classList.remove('hidden');
+          onsiteRow.classList.add('flex');
+          onsiteCostDisplay.textContent = onsiteCost.toFixed(2);
+        } else {
+          onsiteRow.classList.add('hidden');
+          onsiteRow.classList.remove('flex');
+        }
+      }
+
+      unitsRange.addEventListener('input', updateCalculator);
+      yearsRange.addEventListener('input', updateCalculator);
+      readsRange.addEventListener('input', updateCalculator);
+      onsiteCheck.addEventListener('change', updateCalculator);
+
+      resetCalcBtn.addEventListener('click', () => {
+        unitsRange.value = 2;
+        yearsRange.value = 20;
+        readsRange.value = 1;
+        onsiteCheck.checked = false;
+        updateCalculator();
+      });
+
+      // 將試算規格一鍵帶入聯絡表單
+      applyPlanBtn.addEventListener('click', () => {
+        const dict = i18n[currentLang];
+        const units = parseInt(unitsRange.value, 10);
+        const gb = units * 10;
+        const years = parseInt(yearsRange.value, 10);
+        const reads = parseInt(readsRange.value, 10);
+        const hasOnsite = onsiteCheck.checked;
+        const total = totalCostDisplay.textContent;
+
+        document.getElementById('estUnits').value = units;
+        document.getElementById('serviceType').value = hasOnsite ? 'onsite' : 'self';
+        document.getElementById('userNote').value = dict.fmtPlanNote(units, gb, years, reads, hasOnsite, total);
+      });
+
+      // =========================================================================
+      // 6. 複製信箱與雙語表單送出驗證
+      // =========================================================================
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      copyEmailBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = 'hello@timeamber.example';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.classList.remove('hidden');
+          setTimeout(() => copyFeedback.classList.add('hidden'), 3000);
+        } catch (err) {
+          console.error('Copy failed', err);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      const contactForm = document.getElementById('contactForm');
+      const formErrorBox = document.getElementById('formErrorBox');
+      const formSuccessBox = document.getElementById('formSuccessBox');
+      const submittedSummary = document.getElementById('submittedSummary');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dict = i18n[currentLang];
+        const name = document.getElementById('userName').value.trim();
+        const contact = document.getElementById('userContact').value.trim();
+        const userTypeVal = document.getElementById('userType').value;
+        const unitsVal = parseInt(document.getElementById('estUnits').value, 10) || 1;
+        const serviceVal = document.getElementById('serviceType').value;
+        const rawNote = document.getElementById('userNote').value.trim();
+
+        if (!name || !contact) {
+          formErrorBox.classList.remove('hidden');
+          return;
+        }
+
+        const uTypeText = userTypeVal === 'business' ? dict.optBusiness : dict.optIndividual;
+        const svcText = serviceVal === 'onsite' ? dict.optOnsiteService : dict.optSelfService;
+        const noteText = rawNote || (currentLang === 'zh-TW' ? '無額外備註' : 'None');
+
+        formErrorBox.classList.add('hidden');
+        contactForm.classList.add('hidden');
+        formSuccessBox.classList.remove('hidden');
+
+        submittedSummary.innerHTML = dict.fmtSummary(
+          escapeHtml(name),
+          escapeHtml(uTypeText),
+          escapeHtml(contact),
+          unitsVal,
+          escapeHtml(svcText),
+          escapeHtml(noteText)
+        );
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        formSuccessBox.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // 初始化語言與試算器
+      applyLanguage(currentLang);
+    });
+  </script>
+</body>
+</html>

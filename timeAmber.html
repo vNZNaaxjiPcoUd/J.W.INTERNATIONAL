@@ -906,8 +906,8 @@
               <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80">
                 <div class="text-xs font-semibold text-sage-muted mb-1" data-i18n="emailLabel">客服與工具索取信箱</div>
                 <div class="flex items-center justify-between gap-2">
-                  <a href="mailto:hello@timeamber.example" class="font-semibold text-sage-forest hover:text-amberGlow-deep transition break-all">
-                    hello@timeamber.example
+                  <a href="mailto:service@jwint.net" class="font-semibold text-sage-forest hover:text-amberGlow-deep transition break-all">
+                    service@jwint.net
                   </a>
                   <button type="button" id="copyEmailBtn" class="shrink-0 text-xs px-2.5 py-1 rounded-lg bg-white border border-sage-border text-sage-muted hover:text-sage-forest transition" data-i18n="copyBtn">
                     複製信箱
@@ -918,12 +918,12 @@
 
               <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80">
                 <div class="text-xs font-semibold text-sage-muted mb-1" data-i18n="phoneLabel">專線與即時訊息</div>
-                <p class="font-semibold text-sage-forest">+886-2-2345-6789 · LINE / WhatsApp: @timeamber</p>
+                <p class="font-semibold text-sage-forest">+1-657-333-5965 · WhatsApp: @timeamber</p>
               </div>
 
               <div class="p-4 rounded-2xl bg-sage-mist border border-sage-celadon/80">
                 <div class="text-xs font-semibold text-sage-muted mb-1" data-i18n="hoursLabel">專人服務時間</div>
-                <p class="font-semibold text-sage-forest" data-i18n="hoursValue">週一至週五 09:30 – 18:30（國定假日除外）</p>
+                <p class="font-semibold text-sage-forest" data-i18n="hoursValue">週一至週五 09:30 – 17:30（國定假日除外）</p>
                 <p class="text-xs text-sage-muted mt-1" data-i18n="hoursNote">線上網頁查詢與月度自動檢查報告為 24 小時全年無休運作。</p>
               </div>
 
@@ -1215,7 +1215,7 @@
           copySuccess: '✓ 已複製客服信箱至剪貼簿',
           phoneLabel: '專線與即時訊息',
           hoursLabel: '專人服務時間',
-          hoursValue: '週一至週五 09:30 – 18:30（國定假日除外）',
+          hoursValue: '週一至週五 09:30 – 17:30（國定假日除外）',
           hoursNote: '線上網頁查詢與月度自動檢查報告為 24 小時全年無休運作。',
           onsiteInfoTitle: '🚗 專人上門協助服務與區域說明',
           onsiteInfoDesc: '提供都會區專人到府服務（10 單位 / 100GB 起，每單位 USD$10），現場協助整理硬碟照片、執行本地加密上傳，未來需要時亦可預約到府解密還原。',
@@ -1409,7 +1409,7 @@
           copySuccess: '✓ Email address copied to clipboard',
           phoneLabel: 'Phone & Messaging',
           hoursLabel: 'Concierge Hours',
-          hoursValue: 'Mon – Fri, 09:30 – 18:30 (Excl. Public Holidays)',
+          hoursValue: 'Mon – Fri, 09:30 – 17:30 (Excl. Public Holidays)',
           hoursNote: 'Web dashboard monitoring and monthly automated integrity audits run 24/7 year-round.',
           onsiteInfoTitle: '🚗 On-Site Concierge Service & Coverage',
           onsiteInfoDesc: 'Available across metro areas for archives of 10+ units (100GB+) at USD $10/unit. Our specialists assist on-site with file organization, local encryption upload, and future retrieval decryption.',
@@ -1678,7 +1678,7 @@
       const copyFeedback = document.getElementById('copyFeedback');
       copyEmailBtn.addEventListener('click', () => {
         const tempInput = document.createElement('input');
-        tempInput.value = 'hello@timeamber.example';
+        tempInput.value = 'service@jwint.net';
         document.body.appendChild(tempInput);
         tempInput.select();
         try {

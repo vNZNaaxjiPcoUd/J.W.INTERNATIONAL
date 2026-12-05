@@ -217,7 +217,7 @@
     </a>
     <a href="#block-story" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-story">
       <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
-      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot1B">情懷故事</span>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-7 whitespace-nowrap bg-sage-forest text-white text-xs px-2.5 py-1 rounded-lg shadow" data-i18n="dot1B">情懷故事（4篇）</span>
     </a>
     <a href="#block-workflow" class="dot-indicator group relative flex items-center justify-center w-3.5 h-3.5" data-target="block-workflow">
       <span class="w-2.5 h-2.5 rounded-full bg-sage-border group-hover:bg-amberGlow-deep transition-all"></span>
@@ -365,39 +365,194 @@
     </a>
   </section>
 
-  <!-- 情懷式故事敘事 Block -->
+  <!-- 情懷式故事敘事 Block（四則完全等大的對稱雙欄故事卡片） -->
   <section id="block-story" class="story-block bg-sage-leaf border-t border-sage-celadon/70 py-20 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto w-full reveal">
-      <div class="text-center mb-10">
+    <div class="max-w-6xl mx-auto w-full reveal">
+      <div class="text-center max-w-3xl mx-auto mb-8">
         <span class="inline-block px-3.5 py-1 rounded-full bg-sage-mist border border-sage-border text-xs font-medium text-sage-muted mb-3" data-i18n="storyTag">
-          為什麼需要時光琥珀？
+          為什麼需要時光琥珀？ · 四段真實時光故事
         </span>
-        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug" data-i18n="storyTitle">
-          我們換過無數支手機，卻差點弄丟了整段人生。
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-sage-forest leading-snug mb-3" data-i18n="storySectionHeading">
+          每一顆琥珀背後，都是一段不願被歲月沖淡的深情
         </h2>
+        <p class="text-sm sm:text-base text-sage-muted" data-i18n="storySectionSub">
+          從換機時的倉促、孩子二十歲的成年禮、長輩漸遠的叮嚀聲，到創業第一天的微光——我們替您把容易消逝的數位片段，安穩留在二十年後。
+        </p>
       </div>
 
-      <!-- 故事卡片容器 -->
-      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-12 border border-sage-celadon shadow-soft-green space-y-6 text-base sm:text-lg leading-[1.9] text-sage-forest/90">
-        <p data-i18n="storyP1">
-          回想一下：我們平均每三年換一次手機、每五年淘汰一台電腦。每次換機時，總在深夜忙著挑選「哪些照片要搬過去、哪些先留在舊硬碟裡」。
-        </p>
-        <p data-i18n="storyP2">
-          幾年過去，躺在抽屜深處的外接硬碟悄悄受潮、讀取頭老化；遺忘的雲端帳號密碼、以及每年不斷調漲的雲端月租費，讓人一旦忘記續約或空間爆滿，珍貴檔案便面臨被清空的風險。那些孩子剛學會走路的搖晃影片、父母泛黃的老照片、創業第一天簽下的合約，往往就在一次次「資料搬家」的疏忽中悄然消逝。
-        </p>
+      <!-- 故事主題快速篩選膠囊 -->
+      <div role="tablist" aria-label="Story Filter" class="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <button type="button" role="tab" aria-selected="true" class="story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-sage-forest text-white shadow-sm" data-story-filter="all" data-i18n="storyTabAll">
+          ✨ 全部 4 則時光故事
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/90 text-sage-muted border border-sage-border hover:text-sage-forest" data-story-filter="story1" data-i18n="storyTab1">
+          📱 換機與數位遺忘
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/90 text-sage-muted border border-sage-border hover:text-sage-forest" data-story-filter="story2" data-i18n="storyTab2">
+          👶 親子二十年成年禮
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/90 text-sage-muted border border-sage-border hover:text-sage-forest" data-story-filter="story3" data-i18n="storyTab3">
+          👵 長輩聲音與家族記憶
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/90 text-sage-muted border border-sage-border hover:text-sage-forest" data-story-filter="story4" data-i18n="storyTab4">
+          🚀 創業初心與二十週年
+        </button>
+      </div>
 
-        <!-- 核心理念引言框 -->
-        <div class="my-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-sage-mist to-amberGlow-light border-l-4 border-amberGlow-deep">
-          <p class="font-serif text-lg sm:text-xl font-semibold text-sage-forest leading-relaxed mb-2" data-i18n="storyQuoteTitle">
-            「就像遠古松脂溫柔包覆一朵花，歷經歲月凝結成永恆不朽的琥珀。」
-          </p>
-          <p class="text-sm sm:text-base text-sage-muted leading-relaxed" data-i18n="storyQuoteBody">
-            我們不追求花俏的即時串流，也不向您收取昂貴的頻寬月租。時光琥珀用最純粹、極簡且極低成本的冷儲存技術，為您的加密檔案打造一座靜謐的時光寶庫——平日安靜沉睡、每月自動體檢，直到二十年後的某個午後，當您再次開啟，畫面依然如當初般清晰動人。
-          </p>
-        </div>
+      <!-- 四則完全等大、對稱一致的雙欄故事網格 -->
+      <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 items-stretch mb-8">
+        <!-- 故事 1：換機與數位遺忘 -->
+        <article data-story-id="story1" class="story-article h-full bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-8 border border-sage-celadon shadow-soft-green flex flex-col justify-between hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-mist border border-sage-border text-sage-muted text-xs font-semibold" data-i18n="s1Badge">
+                📱 故事一 · 換機與數位遺忘
+              </span>
+              <span class="text-[11px] text-sage-muted font-medium">Story I</span>
+            </div>
 
-        <!-- 三個生活痛點對比小卡 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <h3 class="font-serif font-bold text-xl sm:text-[1.35rem] text-sage-forest leading-snug mb-4" data-i18n="storyTitle">
+              我們換過無數支手機，卻差點弄丟了整段人生。
+            </h3>
+
+            <div class="space-y-3.5 text-sm sm:text-[0.94rem] text-sage-forest/90 leading-[1.85] mb-6">
+              <p data-i18n="storyP1">
+                回想一下：我們平均每三年換一次手機、每五年淘汰一台電腦。每次換機時，總在深夜忙著挑選「哪些照片要搬過去、哪些先留在舊硬碟裡」。
+              </p>
+              <p data-i18n="storyP2">
+                幾年過去，抽屜裡的外接硬碟悄悄受潮、讀取頭老化；遺忘的雲端帳號密碼與年年調漲的月租費，讓珍貴檔案面臨被清空的風險。那些孩子剛學會走路的影片、父母泛黃的老照片，往往就在一次次資料搬家的疏忽中悄然消逝。
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-sage-mist to-amberGlow-light border-l-4 border-amberGlow-deep">
+              <p class="font-serif text-sm font-semibold text-sage-forest leading-relaxed" data-i18n="storyQuoteTitle">
+                「就像遠古松脂溫柔包覆一朵花，歷經歲月凝結成永恆不朽的琥珀——平日安靜沉睡，二十年後開啟依然清澈。」
+              </p>
+            </div>
+            <div class="pt-3 border-t border-sage-celadon/70 flex items-center justify-between text-xs text-sage-muted">
+              <span data-i18n="s1TagFoot">建議封存：舊機相簿原檔 ＋ 重要數位證件</span>
+              <a href="#block-pricing" class="font-semibold text-amberGlow-dark hover:underline shrink-0" data-i18n="s1Cta">試算封存 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 2：親子二十年成年禮 -->
+        <article data-story-id="story2" class="story-article h-full bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-8 border border-sage-celadon shadow-soft-green flex flex-col justify-between hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberGlow-light text-amberGlow-dark text-xs font-semibold" data-i18n="s2Badge">
+                👶 故事二 · 親子二十年成年禮
+              </span>
+              <span class="text-[11px] text-sage-muted font-medium">Story II</span>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl sm:text-[1.35rem] text-sage-forest leading-snug mb-4" data-i18n="s2Title">
+              給二十歲孩子的時光信：那些他不記得的童年，我們替他留著。
+            </h3>
+
+            <div class="space-y-3.5 text-sm sm:text-[0.94rem] text-sage-forest/90 leading-[1.85] mb-6">
+              <p data-i18n="s2P1">
+                產房裡的第一聲啼哭、兩歲時抱著玩偶含糊喊出的第一聲「爸爸媽媽」、小學運動會跌倒又拍拍膝蓋衝向終點的瞬間——這些無可取代的片段，孩子長大後其實大多不會記得，卻是父母一輩子最柔軟的牽掛。
+              </p>
+              <p data-i18n="s2P2">
+                別讓這些原畫質影片在通訊軟體壓縮中失真，也不必擔心二十年後雲端相簿因空間不足被迫刪減。每年年底，為孩子封存一顆「年度成長琥珀」，附上父母寫給他的一封信，等他二十歲生日那天一起拆封。
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-sage-mist to-amberGlow-light border-l-4 border-amberGlow-deep">
+              <p class="font-serif text-sm font-semibold text-sage-forest leading-relaxed" data-i18n="s2Quote">
+                「二十年後你長大了，這些畫面依然替我們說著：從你來到世界的第一天起，你就是如此被深深愛著。」
+              </p>
+            </div>
+            <div class="pt-3 border-t border-sage-celadon/70 flex items-center justify-between text-xs text-sage-muted">
+              <span data-i18n="s2TagFoot">建議封存：年度成長影音 ＋ 手寫家書掃描</span>
+              <a href="#block-pricing" class="font-semibold text-amberGlow-dark hover:underline shrink-0" data-i18n="s2Cta">試算 20 年 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 3：長輩聲音與家族記憶 -->
+        <article data-story-id="story3" class="story-article h-full bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-8 border border-sage-celadon shadow-soft-green flex flex-col justify-between hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-leaf text-sage-forest text-xs font-semibold" data-i18n="s3Badge">
+                👵 故事三 · 長輩聲音與家族記憶
+              </span>
+              <span class="text-[11px] text-sage-muted font-medium">Story III</span>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl sm:text-[1.35rem] text-sage-forest leading-snug mb-4" data-i18n="s3Title">
+              紙本相簿會泛黃，但數位時代的聲音與笑容不該毫無痕跡地消逝。
+            </h3>
+
+            <div class="space-y-3.5 text-sm sm:text-[0.94rem] text-sage-forest/90 leading-[1.85] mb-6">
+              <p data-i18n="s3P1">
+                我們總以為來日方長，直到某天想念起外婆在廚房叮嚀「記得吃飯」的語音，或想找回爺爺年輕時在老宅門前的照片，才發現它們散落在早已開不了機的舊平板與壞軌的記憶卡裡。
+              </p>
+              <p data-i18n="s3P2">
+                紙張泛黃了還能修補，數位檔案一旦損毀卻連一點痕跡都不會留下。趁著長輩健康健談時，錄下他們講述家族故事的聲音、翻拍抽屜裡的老底片，把整個家族的根源安穩封存進時光琥珀。
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-sage-mist to-amberGlow-light border-l-4 border-sage-muted">
+              <p class="font-serif text-sm font-semibold text-sage-forest leading-relaxed" data-i18n="s3Quote">
+                「有些聲音一旦錯過就再也聽不見；把家族的溫度封存成琥珀，讓下一代依然認得回家的路。」
+              </p>
+            </div>
+            <div class="pt-3 border-t border-sage-celadon/70 flex items-center justify-between text-xs text-sage-muted">
+              <span data-i18n="s3TagFoot">建議封存：長輩口述錄影 ＋ 翻拍老相片族譜</span>
+              <a href="#block-contact" class="font-semibold text-sage-forest hover:underline shrink-0" data-i18n="s3Cta">預約專人協助 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 4：創業初心與二十週年見證 -->
+        <article data-story-id="story4" class="story-article h-full bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-8 border border-sage-celadon shadow-soft-green flex flex-col justify-between hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberGlow-light text-amberGlow-dark text-xs font-semibold" data-i18n="s4Badge">
+                🚀 故事四 · 創業初心與二十週年
+              </span>
+              <span class="text-[11px] text-sage-muted font-medium">Story IV</span>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl sm:text-[1.35rem] text-sage-forest leading-snug mb-4" data-i18n="s4Title">
+              創業第一天的餐巾紙草圖與第一張發票，是公司二十年後最珍貴的靈魂。
+            </h3>
+
+            <div class="space-y-3.5 text-sm sm:text-[0.94rem] text-sage-forest/90 leading-[1.85] mb-6">
+              <p data-i18n="s4P1">
+                每一家走過二十年的企業，都始於一個小小的起點：深夜咖啡館餐巾紙上的產品草圖、幾位創辦人擠在十坪工作室的合照、第一位客戶簽下的合約，以及開出的第一張發票。
+              </p>
+              <p data-i18n="s4P2">
+                隨著公司成長、團隊更迭與雲端空間無數次轉移，這些見證「我們為何出發」的檔案往往在交接中悄悄遺失。將創立里程碑與歷年審計憑證封存進時光琥珀，在二十週年慶典上，讓所有夥伴看見最初那道微光。
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-sage-mist to-amberGlow-light border-l-4 border-amberGlow-deep">
+              <p class="font-serif text-sm font-semibold text-sage-forest leading-relaxed" data-i18n="s4Quote">
+                「走得再遠，也不能忘記第一天出發時的模樣——為企業留下一座跨越二十年的精神博物館。」
+              </p>
+            </div>
+            <div class="pt-3 border-t border-sage-celadon/70 flex items-center justify-between text-xs text-sage-muted">
+              <span data-i18n="s4TagFoot">建議封存：創立手稿合約 ＋ 歷年審計憑證</span>
+              <a href="#block-pricing" class="font-semibold text-amberGlow-dark hover:underline shrink-0" data-i18n="s4Cta">試算企業方案 →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 獨立全寬痛點對比橫幅（不破壞四則故事卡片的對稱等高） -->
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-sage-celadon shadow-soft-green">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 rounded-2xl bg-sage-mist/85 border border-sage-celadon">
             <div class="text-xs font-semibold text-amberGlow-dark mb-1" data-i18n="pain1Title">❌ 傳統外接硬碟</div>
             <p class="text-sm text-sage-muted" data-i18n="pain1Desc">受潮、磁頭損壞、接頭淘汰，十年後常常再也讀不到。</p>
@@ -654,7 +809,7 @@
   </section>
 
   <!-- =====================================================================
-       新增滿版方塊：使用情境（日常手機／電腦 · 常用雲端碟 · 年度備份 · 永久保存）
+       使用情境滿版方塊（日常手機／電腦 · 常用雲端碟 · 年度備份 · 永久保存）
   ====================================================================== -->
   <section id="block-scenarios" class="story-block bg-sage-mist border-t border-sage-celadon py-20 px-4 sm:px-6 bg-grain">
     <div class="max-w-6xl mx-auto w-full reveal">
@@ -1411,7 +1566,7 @@
     </div>
   </section>
 
-  <!-- 互動與多語系腳本 (i18n + 比較小工具 + 試算器 + 表單 + 捲動動畫) -->
+  <!-- 互動與多語系腳本 (i18n + 故事篩選 + 比較小工具 + 試算器 + 表單 + 捲動動畫) -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =========================================================================
@@ -1429,7 +1584,7 @@
           navContact: '連絡方式',
           navCta: '立即封存',
           dot1A: '時光序曲',
-          dot1B: '情懷故事',
+          dot1B: '情懷故事（4篇）',
           dot1C: '六大運作機制',
           dot2: '核心特色',
           dotScenarios: '使用情境',
@@ -1449,13 +1604,53 @@
           heroCapsuleQuote: '「歲月流轉，記憶依舊清澈」',
           scrollHint: '向下滑動',
 
-          // Block 1B: Story
-          storyTag: '為什麼需要時光琥珀？',
+          // Block 1B: 4 Equal-Sized Sentimental Stories
+          storyTag: '為什麼需要時光琥珀？ · 四段真實時光故事',
+          storySectionHeading: '每一顆琥珀背後，都是一段不願被歲月沖淡的深情',
+          storySectionSub: '從換機時的倉促、孩子二十歲的成年禮、長輩漸遠的叮嚀聲，到創業第一天的微光——我們替您把容易消逝的數位片段，安穩留在二十年後。',
+          storyTabAll: '✨ 全部 4 則時光故事',
+          storyTab1: '📱 換機與數位遺忘',
+          storyTab2: '👶 親子二十年成年禮',
+          storyTab3: '👵 長輩聲音與家族記憶',
+          storyTab4: '🚀 創業初心與二十週年',
+
+          // Story 1
+          s1Badge: '📱 故事一 · 換機與數位遺忘',
           storyTitle: '我們換過無數支手機，卻差點弄丟了整段人生。',
           storyP1: '回想一下：我們平均每三年換一次手機、每五年淘汰一台電腦。每次換機時，總在深夜忙著挑選「哪些照片要搬過去、哪些先留在舊硬碟裡」。',
-          storyP2: '幾年過去，躺在抽屜深處的外接硬碟悄悄受潮、讀取頭老化；遺忘的雲端帳號密碼、以及每年不斷調漲的雲端月租費，讓人一旦忘記續約或空間爆滿，珍貴檔案便面臨被清空的風險。那些孩子剛學會走路的搖晃影片、父母泛黃的老照片、創業第一天簽下的合約，往往就在一次次「資料搬家」的疏忽中悄然消逝。',
-          storyQuoteTitle: '「就像遠古松脂溫柔包覆一朵花，歷經歲月凝結成永恆不朽的琥珀。」',
-          storyQuoteBody: '我們不追求花俏的即時串流，也不向您收取昂貴的頻寬月租。時光琥珀用最純粹、極簡且極低成本的冷儲存技術，為您的加密檔案打造一座靜謐的時光寶庫——平日安靜沉睡、每月自動體檢，直到二十年後的某個午後，當您再次開啟，畫面依然如當初般清晰動人。',
+          storyP2: '幾年過去，抽屜裡的外接硬碟悄悄受潮、讀取頭老化；遺忘的雲端帳號密碼與年年調漲的月租費，讓珍貴檔案面臨被清空的風險。那些孩子剛學會走路的影片、父母泛黃的老照片，往往就在一次次資料搬家的疏忽中悄然消逝。',
+          storyQuoteTitle: '「就像遠古松脂溫柔包覆一朵花，歷經歲月凝結成永恆不朽的琥珀——平日安靜沉睡，二十年後開啟依然清澈。」',
+          s1TagFoot: '建議封存：舊機相簿原檔 ＋ 重要數位證件',
+          s1Cta: '試算封存 →',
+
+          // Story 2
+          s2Badge: '👶 故事二 · 親子二十年成年禮',
+          s2Title: '給二十歲孩子的時光信：那些他不記得的童年，我們替他留著。',
+          s2P1: '產房裡的第一聲啼哭、兩歲時抱著玩偶含糊喊出的第一聲「爸爸媽媽」、小學運動會跌倒又拍拍膝蓋衝向終點的瞬間——這些無可取代的片段，孩子長大後其實大多不會記得，卻是父母一輩子最柔軟的牽掛。',
+          s2P2: '別讓這些原畫質影片在通訊軟體壓縮中失真，也不必擔心二十年後雲端相簿因空間不足被迫刪減。每年年底，為孩子封存一顆「年度成長琥珀」，附上父母寫給他的一封信，等他二十歲生日那天一起拆封。',
+          s2Quote: '「二十年後你長大了，這些畫面依然替我們說著：從你來到世界的第一天起，你就是如此被深深愛著。」',
+          s2TagFoot: '建議封存：年度成長影音 ＋ 手寫家書掃描',
+          s2Cta: '試算 20 年 →',
+
+          // Story 3
+          s3Badge: '👵 故事三 · 長輩聲音與家族記憶',
+          s3Title: '紙本相簿會泛黃，但數位時代的聲音與笑容不該毫無痕跡地消逝。',
+          s3P1: '我們總以為來日方長，直到某天想念起外婆在廚房叮嚀「記得吃飯」的語音，或想找回爺爺年輕時在老宅門前的照片，才發現它們散落在早已開不了機的舊平板與壞軌的記憶卡裡。',
+          s3P2: '紙張泛黃了還能修補，數位檔案一旦損毀卻連一點痕跡都不會留下。趁著長輩健康健談時，錄下他們講述家族故事的聲音、翻拍抽屜裡的老底片，把整個家族的根源安穩封存進時光琥珀。',
+          s3Quote: '「有些聲音一旦錯過就再也聽不見；把家族的溫度封存成琥珀，讓下一代依然認得回家的路。」',
+          s3TagFoot: '建議封存：長輩口述錄影 ＋ 翻拍老相片族譜',
+          s3Cta: '預約專人協助 →',
+
+          // Story 4
+          s4Badge: '🚀 故事四 · 創業初心與二十週年',
+          s4Title: '創業第一天的餐巾紙草圖與第一張發票，是公司二十年後最珍貴的靈魂。',
+          s4P1: '每一家走過二十年的企業，都始於一個小小的起點：深夜咖啡館餐巾紙上的產品草圖、幾位創辦人擠在十坪工作室的合照、第一位客戶簽下的合約，以及開出的第一張發票。',
+          s4P2: '隨著公司成長、團隊更迭與雲端空間無數次轉移，這些見證「我們為何出發」的檔案往往在交接中悄悄遺失。將創立里程碑與歷年審計憑證封存進時光琥珀，在二十週年慶典上，讓所有夥伴看見最初那道微光。',
+          s4Quote: '「走得再遠，也不能忘記第一天出發時的模樣——為企業留下一座跨越二十年的精神博物館。」',
+          s4TagFoot: '建議封存：創立手稿合約 ＋ 歷年審計憑證',
+          s4Cta: '試算企業方案 →',
+
+          // Pain Comparison Banner
           pain1Title: '❌ 傳統外接硬碟',
           pain1Desc: '受潮、磁頭損壞、接頭淘汰，十年後常常再也讀不到。',
           pain2Title: '❌ 一般雲端訂閱',
@@ -1517,7 +1712,7 @@
           bizFooterHint: '可預約專人上門協助打包（USD $100 / 次）',
           bizFooterLink: '預約企業諮詢 →',
 
-          // New Section: Usage Scenarios
+          // Usage Scenarios
           scnTag: '使用情境與儲存黃金分工',
           scnTitle: '不必二選一！讓日常裝置、雲端碟與時光琥珀各司其職',
           scnSubtitle: '把即時工作交給手邊的手機、電腦與一般雲端碟，把「年度備份」與「永久珍藏」交給時光琥珀——既保有日常取用的便利，又省下高達 75% 的長期儲存開銷。',
@@ -1774,7 +1969,7 @@
           navContact: 'Contact',
           navCta: 'Preserve Now',
           dot1A: 'Overture',
-          dot1B: 'Our Story',
+          dot1B: '4 Real-Life Stories',
           dot1C: '6-Step Workflow',
           dot2: 'Core Features',
           dotScenarios: 'Use Cases',
@@ -1794,13 +1989,53 @@
           heroCapsuleQuote: '“Time flows on, yet memories stay crystal clear.”',
           scrollHint: 'Scroll Down',
 
-          // Block 1B: Story
-          storyTag: 'Why Time Amber?',
+          // Block 1B: 4 Equal-Sized Sentimental Stories
+          storyTag: 'Why Time Amber? · Four Real-Life Stories',
+          storySectionHeading: 'Behind Every Amber Capsule Is a Devotion Time Should Never Fade',
+          storySectionSub: 'From rushed phone upgrades and a child’s 20th birthday letter, to elders’ cherished voices and a startup’s founding spark—we keep fleeting digital moments safe for twenty years and beyond.',
+          storyTabAll: '✨ All 4 Time Stories',
+          storyTab1: '📱 Device Upgrades',
+          storyTab2: '👶 Child’s 20th Birthday',
+          storyTab3: '👵 Elders & Family Roots',
+          storyTab4: '🚀 Founding Startup Spark',
+
+          // Story 1
+          s1Badge: '📱 Story I · Device Upgrades & Digital Loss',
           storyTitle: 'We have upgraded countless phones, yet nearly misplaced an entire lifetime.',
           storyP1: 'Think about it: we replace our smartphones every three years and retire laptops every five. With every upgrade comes a late-night rush deciding which photos to migrate and which to leave behind on an aging drive.',
-          storyP2: 'Years later, external hard drives tucked in drawers suffer from humidity and mechanical decay. Forgotten cloud passwords and rising monthly subscription fees threaten your irreplaceable files the moment a payment lapses. A child’s first steps, faded family portraits, and founding contracts quietly vanish between device migrations.',
-          storyQuoteTitle: '“Like ancient pine resin gently enveloping a blossom, crystallizing over time into eternal amber.”',
-          storyQuoteBody: 'We don’t chase flashy real-time streaming or charge heavy bandwidth markups. Time Amber uses pure, ultra-low-cost cold archival storage to build a serene vault for your encrypted memories—sleeping quietly, verified every month, and ready to open as vividly as day one even twenty years later.',
+          storyP2: 'Years later, external hard drives tucked in drawers suffer from humidity and mechanical decay. Forgotten cloud passwords and rising monthly fees threaten your files the moment a payment lapses—leaving a child’s first steps and old portraits behind.',
+          storyQuoteTitle: '“Like ancient pine resin gently enveloping a blossom into eternal amber—sleeping quietly today, crystal clear twenty years later.”',
+          s1TagFoot: 'Recommended: Old Phone Originals + Key Digital IDs',
+          s1Cta: 'Calculate Cost →',
+
+          // Story 2
+          s2Badge: '👶 Story II · Child’s 20th Birthday Capsule',
+          s2Title: 'A Letter to Our 20-Year-Old Child: Keeping the Childhood Moments They Won’t Remember.',
+          s2P1: 'A baby’s first cry in the delivery room, the first mumbled “Mama” and “Dada” at age two, and the brave smile after stumbling at an elementary school race—children rarely remember these early years, yet parents hold them dear forever.',
+          s2P2: 'Don’t let original-resolution videos degrade in messaging apps or get deleted when cloud storage fills up. Each year-end, seal an annual growth capsule with a handwritten letter inside, ready to unbox together on their 20th birthday.',
+          s2Quote: '“Twenty years from now when you’re grown, these frames will still speak for us: from day one, you were deeply, endlessly loved.”',
+          s2TagFoot: 'Recommended: Annual Milestone Videos + Scanned Letters',
+          s2Cta: 'Calculate 20 Yrs →',
+
+          // Story 3
+          s3Badge: '👵 Story III · Elders’ Voices & Family Roots',
+          s3Title: 'Paper Albums Yellow With Age, Yet Digital Voices and Smiles Should Never Vanish.',
+          s3P1: 'We often assume there will always be tomorrow—until we miss Grandma’s voice reminding us to eat dinner, or search for Grandpa’s portrait outside the old family home, only to find them trapped inside a dead tablet or corrupted memory card.',
+          s3P2: 'Yellowed paper can be restored, but a corrupted digital file leaves zero trace behind. While elders are here to share their stories, record their voices and digitize old drawer photos into Time Amber so future generations never lose their roots.',
+          s3Quote: '“Some voices can never be heard again once missed; sealing family warmth in amber keeps the path home clear for generations.”',
+          s3TagFoot: 'Recommended: Elders’ Oral Histories + Digitized Portraits',
+          s3Cta: 'Book Concierge →',
+
+          // Story 4
+          s4Badge: '🚀 Story IV · Startup Roots & 20th Anniversary',
+          s4Title: 'The First Napkin Sketch and First Invoice: A Company’s Soul Twenty Years Later.',
+          s4P1: 'Every twenty-year company begins with a humble spark: a product sketch drawn on a café napkin at midnight, a team photo crammed inside a tiny studio, the very first signed client contract, and the inaugural invoice.',
+          s4P2: 'Through decades of growth, staff turnover, and server migrations, these founding artifacts often vanish between handoffs. Seal your founding milestones and audit archives in Time Amber so future teammates can witness that original spark on your 20th anniversary.',
+          s4Quote: '“No matter how far we grow, never forget how day one began—build a twenty-year heritage vault for your company.”',
+          s4TagFoot: 'Recommended: Founding Contracts + Audit Archives',
+          s4Cta: 'Business Plan →',
+
+          // Pain Comparison Banner
           pain1Title: '❌ External Hard Drives',
           pain1Desc: 'Prone to humidity, head crashes, and obsolete connectors—often unreadable after 10 years.',
           pain2Title: '❌ Standard Cloud Subscriptions',
@@ -1862,7 +2097,7 @@
           bizFooterHint: 'On-site concierge packing available (USD $100 / visit)',
           bizFooterLink: 'Book Business Consultation →',
 
-          // New Section: Usage Scenarios
+          // Usage Scenarios
           scnTag: 'Usage Scenarios & Smart Storage Tiers',
           scnTitle: 'No Need to Choose Either-Or: Let Devices, Cloud Drives & Time Amber Work Together',
           scnSubtitle: 'Keep active work on your phone, computer, and standard cloud drive—and send Annual Backups and Permanent Keepsakes to Time Amber for effortless daily convenience plus up to 75% savings.',
@@ -2110,7 +2345,44 @@
       };
 
       // =========================================================================
-      // 2. 互動式 20 年比較小工具狀態與渲染邏輯
+      // 2. 故事主題篩選器互動邏輯 (四則完全等大卡片：全部 2×2 / 單篇置中聚焦)
+      // =========================================================================
+      const storyFilterBtns = document.querySelectorAll('.story-filter-btn');
+      const storyArticles = document.querySelectorAll('.story-article');
+      const storiesGrid = document.getElementById('storiesGrid');
+
+      storyFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.storyFilter;
+
+          storyFilterBtns.forEach((b) => {
+            const active = b.dataset.storyFilter === selected;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              b.className = 'story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-sage-forest text-white shadow-sm';
+            } else {
+              b.className = 'story-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white/90 text-sage-muted border border-sage-border hover:text-sage-forest';
+            }
+          });
+
+          if (selected === 'all') {
+            storyArticles.forEach((art) => art.classList.remove('hidden'));
+            storiesGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 items-stretch mb-8';
+          } else {
+            storyArticles.forEach((art) => {
+              if (art.dataset.storyId === selected) {
+                art.classList.remove('hidden');
+              } else {
+                art.classList.add('hidden');
+              }
+            });
+            storiesGrid.className = 'grid grid-cols-1 max-w-3xl mx-auto mb-8';
+          }
+        });
+      });
+
+      // =========================================================================
+      // 3. 互動式 20 年比較小工具狀態與渲染邏輯
       // =========================================================================
       let cmpUnits = 1;       // 預設 1 單位 (100GB)
       let cmpMode = 'all';    // 'all' | 'hdd' | 'cloud' | 'amber'
@@ -2125,21 +2397,18 @@
         const opts = dict.cmpOptions;
         const keys = cmpMode === 'all' ? ['hdd', 'cloud', 'amber'] : [cmpMode];
 
-        // 計算最高成本以正規化長條圖寬度
         const maxCost = Math.max(
           opts.hdd.costs[cmpUnits],
           opts.cloud.costs[cmpUnits],
           opts.amber.costs[cmpUnits]
         );
 
-        // 更新頂部省錢提示膠囊
         const cloudCost = opts.cloud.costs[cmpUnits];
         const amberCost = opts.amber.costs[cmpUnits];
         const savedAmt = (cloudCost - amberCost).toFixed(2);
         const savedPct = Math.round(((cloudCost - amberCost) / cloudCost) * 100);
         cmpSavingsCallout.textContent = dict.fmtCmpSavings(savedPct, savedAmt);
 
-        // 調整網格欄數（並排 3 欄 vs 單一方案寬版聚焦）
         if (cmpMode === 'all') {
           cmpCardsGrid.className = 'grid grid-cols-1 lg:grid-cols-3 gap-6';
         } else {
@@ -2217,7 +2486,6 @@
         }).join('');
       }
 
-      // 綁定容量情境切換按鈕
       cmpCapBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           cmpUnits = parseInt(btn.dataset.units, 10);
@@ -2232,7 +2500,6 @@
         });
       });
 
-      // 綁定方案檢視標籤按鈕
       cmpTabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           cmpMode = btn.dataset.mode;
@@ -2250,7 +2517,7 @@
       });
 
       // =========================================================================
-      // 3. 語言狀態管理與即時切換函數
+      // 4. 語言狀態管理與即時切換函數
       // =========================================================================
       let currentLang = 'zh-Hant';
       try {
@@ -2258,9 +2525,7 @@
         if (savedLang === 'zh-Hant' || savedLang === 'en') {
           currentLang = savedLang;
         }
-      } catch (e) {
-        // Ignore storage restrictions
-      }
+      } catch (e) {}
 
       const langZhBtn = document.getElementById('langZhBtn');
       const langEnBtn = document.getElementById('langEnBtn');
@@ -2275,7 +2540,6 @@
         document.documentElement.lang = lang;
         document.title = dict.pageTitle;
 
-        // 更新所有帶有 data-i18n 的靜態文案（支援多行換行）
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
           if (dict[key] !== undefined) {
@@ -2287,12 +2551,10 @@
           }
         });
 
-        // 更新表單 Placeholders
         document.getElementById('userName').placeholder = dict.phName;
         document.getElementById('userContact').placeholder = dict.phContact;
         document.getElementById('userNote').placeholder = dict.phNote;
 
-        // 更新切換膠囊按鈕高亮樣式
         if (lang === 'zh-Hant') {
           langZhBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all bg-sage-forest text-white shadow-sm';
           langEnBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-sage-muted hover:text-sage-forest';
@@ -2301,7 +2563,6 @@
           langZhBtn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition-all text-sage-muted hover:text-sage-forest';
         }
 
-        // 同步更新比較小工具與試算器的雙語文字
         renderComparisonWidget();
         updateCalculator();
       }
@@ -2310,7 +2571,7 @@
       langEnBtn.addEventListener('click', () => applyLanguage('en'));
 
       // =========================================================================
-      // 4. 手機版漢堡選單控制
+      // 5. 手機版漢堡選單控制
       // =========================================================================
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileMenuPanel = document.getElementById('mobileMenuPanel');
@@ -2340,7 +2601,7 @@
       });
 
       // =========================================================================
-      // 5. 捲動淡入動畫 & 右側圓點進度指示器
+      // 6. 捲動淡入動畫 & 右側圓點進度指示器
       // =========================================================================
       const revealEls = document.querySelectorAll('.reveal');
       const revealObserver = new IntersectionObserver((entries) => {
@@ -2381,7 +2642,7 @@
             });
           }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.25 });
 
       sections.forEach((id) => {
         const el = document.getElementById(id);
@@ -2389,7 +2650,7 @@
       });
 
       // =========================================================================
-      // 6. 互動式 20 年時光費用試算器（1 單位 = 100GB；上門服務 = USD $100 / 次）
+      // 7. 互動式 20 年時光費用試算器（1 單位 = 100GB；上門服務 = USD $100 / 次）
       // =========================================================================
       const unitsRange = document.getElementById('unitsRange');
       const yearsRange = document.getElementById('yearsRange');
@@ -2425,7 +2686,7 @@
         const renewalYears = Math.max(0, years - 1);
         const renewalTotal = units * 8.00 * renewalYears;
         const readsCost = units * 20.00 * reads;
-        const onsiteCost = hasOnsite ? 100.00 : 0; // 按次計費：USD $100.00 / 次
+        const onsiteCost = hasOnsite ? 100.00 : 0;
 
         const grandTotal = firstYearCost + renewalTotal + readsCost + onsiteCost;
         const monthlyAvg = (grandTotal / (years * 12)).toFixed(2);
@@ -2468,7 +2729,6 @@
         updateCalculator();
       });
 
-      // 將試算規格一鍵帶入聯絡表單
       applyPlanBtn.addEventListener('click', () => {
         const dict = i18n[currentLang];
         const units = parseInt(unitsRange.value, 10);
@@ -2484,7 +2744,7 @@
       });
 
       // =========================================================================
-      // 7. 複製信箱與雙語表單送出驗證（Contact Info 僅支援 Email / Phone）
+      // 8. 複製信箱與雙語表單送出驗證（Contact Info 僅支援 Email / Phone）
       // =========================================================================
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const copyFeedback = document.getElementById('copyFeedback');
